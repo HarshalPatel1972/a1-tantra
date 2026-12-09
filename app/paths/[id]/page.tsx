@@ -115,17 +115,17 @@ export default function PathDetailPage(props: {
           </div>
 
           {/* CTA Section (BLUE THEME) */}
-          <div className="bg-brand-blue text-cream p-12 rounded-lg text-center shadow-2xl">
-            <h3 className="serif-heading text-3xl font-bold mb-4">
+          <div className="bg-[#1D4ED8] dark:bg-[#172554] text-white p-12 rounded-lg text-center shadow-2xl">
+            <h3 className="serif-heading text-3xl font-bold mb-4 text-white">
               Ready to explore {path.name}?
             </h3>
-            <p className="text-lg mb-8">
+            <p className="text-lg mb-8 text-white/90">
               Book a personalized session with one of our experienced guides.
             </p>
             <div className="relative inline-block">
               <Link
                 href="/book-session"
-                className="relative z-10 inline-block px-12 py-5 bg-cream text-brand-blue font-bold uppercase tracking-[0.25em] rounded-sm hover:bg-deep-brown hover:text-white dark:hover:text-cream transition-all duration-700 shadow-[0_15px_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden group"
+                className="relative z-10 inline-block px-12 py-5 bg-[#FFF0DF] text-[#1D4ED8] font-bold uppercase tracking-[0.25em] rounded-sm hover:bg-[#1C1614] hover:text-white transition-colors duration-300 shadow-[0_15px_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden group"
               >
                 BOOK A SESSION
               </Link>

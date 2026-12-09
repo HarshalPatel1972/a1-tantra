@@ -24,40 +24,40 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section className="py-20 bg-deep-brown text-cream relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-soft-gold/[0.02] rounded-full blur-3xl pointer-events-none" />
+    <section className="py-20 bg-[#2C201A] dark:bg-[#140F0D] text-[#F5ECE2] relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/[0.03] rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
-          <p className="text-soft-gold font-nav text-xs font-black uppercase tracking-[0.3em] mb-3">
+          <p className="text-[#E8C85A] font-nav text-xs font-black uppercase tracking-[0.3em] mb-3">
             Simple 3 Steps
           </p>
-          <h2 className="font-title text-4xl md:text-5xl font-bold text-cream mb-4 leading-tight">
+          <h2 className="font-title text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
             How It Works
           </h2>
-          <p className="font-body text-cream/60 max-w-xl mx-auto text-base">
+          <p className="font-body text-[#F5ECE2]/75 max-w-xl mx-auto text-base">
             No complexity. No confusion. A transparent, safe framework for your personal transformation.
           </p>
-          <div className="w-20 h-1 bg-soft-gold mx-auto mt-6 rounded-full" />
+          <div className="w-20 h-1 bg-[#D4AF37] mx-auto mt-6 rounded-full" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
-          <div className="hidden md:block absolute top-1/3 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-soft-gold/10 via-soft-gold/30 to-soft-gold/10 -z-10" />
+          <div className="hidden md:block absolute top-1/3 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-[#D4AF37]/10 via-[#D4AF37]/30 to-[#D4AF37]/10 -z-10" />
 
           {steps.map((s) => (
             <div key={s.num} className="flex flex-col items-center text-center px-4 group">
-              <div className="w-16 h-16 rounded-full bg-white/5 border border-soft-gold/30 flex items-center justify-center text-3xl mb-6 relative group-hover:scale-110 group-hover:border-soft-gold transition-transform duration-300 shadow-lg">
+              <div className="w-16 h-16 rounded-full bg-white/10 border border-[#D4AF37]/40 flex items-center justify-center text-3xl mb-6 relative group-hover:scale-110 group-hover:border-[#E8C85A] transition-transform duration-300 shadow-lg">
                 <span>{s.icon}</span>
                 <span className="absolute -top-2 -right-2 bg-[#E44426] text-white text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center font-nav shadow-md">
                   {s.num}
                 </span>
               </div>
 
-              <h3 className="font-title text-xl font-bold text-cream mb-3 group-hover:text-soft-gold transition-colors duration-300">
+              <h3 className="font-title text-xl font-bold text-white mb-3 group-hover:text-[#E8C85A] transition-colors duration-300">
                 {s.title}
               </h3>
 
-              <p className="font-body text-sm text-cream/70 leading-relaxed max-w-xs">
+              <p className="font-body text-sm text-[#F5ECE2]/80 leading-relaxed max-w-xs">
                 {s.description}
               </p>
             </div>

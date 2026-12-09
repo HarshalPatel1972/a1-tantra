@@ -57,21 +57,31 @@ export default function ChooseYourPath() {
           {TANTRA_PATHS.map((p) => (
             <div
               key={p.slug}
-              className="bg-white dark:bg-surface-card border border-deep-brown/10 dark:border-white/10 hover:border-accent-red/60 dark:hover:border-soft-gold/60 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between transition-all duration-300 relative overflow-hidden min-h-[420px]"
+              className="group bg-white dark:bg-surface-card border border-deep-brown/10 dark:border-white/10 hover:border-accent-red/60 dark:hover:border-soft-gold/60 rounded-2xl p-6 shadow-sm hover:shadow-xl flex flex-col justify-between transition-all duration-300 relative overflow-hidden min-h-[420px]"
             >
               <div
-                className="absolute top-0 left-0 right-0 h-1.5"
+                className="absolute top-0 left-0 right-0 h-1.5 z-10"
                 style={{ backgroundColor: p.accent }}
               />
 
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-cream dark:bg-white/10 flex items-center justify-center text-2xl shadow-xs">
-                    {p.icon}
+                <div className="relative -mx-6 -mt-6 mb-5 h-44 overflow-hidden bg-deep-brown/5">
+                  <Image
+                    src={p.cardImage}
+                    alt={p.title}
+                    fill
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
+                    <span className="w-9 h-9 rounded-lg bg-[#FFF0DF]/95 flex items-center justify-center text-lg shadow-sm">
+                      {p.icon}
+                    </span>
+                    <span className="text-[10px] font-black tracking-widest text-white uppercase bg-black/55 backdrop-blur-xs border border-white/25 px-2.5 py-1 rounded">
+                      {p.subtitle}
+                    </span>
                   </div>
-                  <span className="text-[10px] font-black tracking-widest text-accent-red dark:text-soft-gold uppercase border border-accent-red/20 dark:border-soft-gold/30 px-2 py-1 rounded">
-                    {p.subtitle}
-                  </span>
                 </div>
 
                 <h3 className="font-title text-xl font-bold text-deep-brown dark:text-white mb-2">

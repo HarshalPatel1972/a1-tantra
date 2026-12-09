@@ -125,7 +125,7 @@ export default function BookingForm() {
           <div>
             <label
               htmlFor="name"
-              className="block text-xs font-black uppercase tracking-widest text-deep-brown/60 mb-2"
+              className="block text-xs font-black uppercase tracking-widest text-deep-brown/80 mb-2"
             >
               Your Full Name
             </label>
@@ -137,19 +137,19 @@ export default function BookingForm() {
               value={formData.name}
               onChange={handleChange}
               required
-              className="w-full px-5 py-4 border-2 border-deep-brown/10 rounded-xl focus:outline-none focus:border-accent-red bg-white font-body font-bold text-deep-brown"
+              className="w-full px-5 py-4 border-2 border-deep-brown/15 rounded-xl focus:outline-none focus:border-accent-red bg-white font-body font-bold text-deep-brown placeholder:text-deep-brown/45"
             />
           </div>
 
           <div>
             <label
               htmlFor="phone"
-              className="block text-xs font-black uppercase tracking-widest text-deep-brown/60 mb-2"
+              className="block text-xs font-black uppercase tracking-widest text-deep-brown/80 mb-2"
             >
               WhatsApp Number
             </label>
             <div className="relative flex items-center">
-              <span className="absolute left-5 text-deep-brown/50 font-bold border-r-2 border-deep-brown/10 pr-3 select-none pointer-events-none">
+              <span className="absolute left-5 text-deep-brown/70 font-bold border-r-2 border-deep-brown/15 pr-3 select-none pointer-events-none">
                 +91
               </span>
               <input
@@ -161,7 +161,7 @@ export default function BookingForm() {
                 value={formData.phone}
                 onChange={handleChange}
                 required
-                className="w-full pl-[4.5rem] pr-5 py-4 border-2 border-deep-brown/10 rounded-xl focus:outline-none focus:border-accent-red bg-white font-body font-bold text-deep-brown placeholder:text-deep-brown/30"
+                className="w-full pl-[4.5rem] pr-5 py-4 border-2 border-deep-brown/15 rounded-xl focus:outline-none focus:border-accent-red bg-white font-body font-bold text-deep-brown placeholder:text-deep-brown/45"
               />
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function BookingForm() {
             <div>
               <label
                 htmlFor="sessionType"
-                className="block text-xs font-black uppercase tracking-widest text-deep-brown/60 mb-2"
+                className="block text-xs font-black uppercase tracking-widest text-deep-brown/80 mb-2"
               >
                 Therapy Path
               </label>
@@ -180,10 +180,10 @@ export default function BookingForm() {
                   name="sessionType"
                   value={formData.sessionType}
                   onChange={handleChange}
-                  className="w-full px-5 py-4 pr-12 border-2 border-deep-brown/10 rounded-xl focus:outline-none focus:border-accent-red bg-white font-body font-bold text-deep-brown appearance-none cursor-pointer"
+                  className="w-full px-5 py-4 pr-12 border-2 border-deep-brown/15 rounded-xl focus:outline-none focus:border-accent-red bg-white font-body font-bold text-deep-brown appearance-none cursor-pointer"
                 >
                   {sessionTypes.map((type) => (
-                    <option key={type} value={type}>
+                    <option key={type} value={type} className="bg-white text-deep-brown dark:bg-[#2A221E] dark:text-[#E8DDD4]">
                       {type}
                     </option>
                   ))}
@@ -199,7 +199,7 @@ export default function BookingForm() {
             <div>
               <label
                 htmlFor="city"
-                className="block text-xs font-black uppercase tracking-widest text-deep-brown/60 mb-2"
+                className="block text-xs font-black uppercase tracking-widest text-deep-brown/80 mb-2"
               >
                 Preferred City (Optional)
               </label>
@@ -210,7 +210,7 @@ export default function BookingForm() {
                 placeholder="e.g. Mumbai, Delhi, Bangalore"
                 value={formData.city}
                 onChange={handleChange}
-                className="w-full px-5 py-4 border-2 border-deep-brown/10 rounded-xl focus:outline-none focus:border-accent-red bg-white font-body font-bold text-deep-brown placeholder:text-deep-brown/30"
+                className="w-full px-5 py-4 border-2 border-deep-brown/15 rounded-xl focus:outline-none focus:border-accent-red bg-white font-body font-bold text-deep-brown placeholder:text-deep-brown/45"
               />
             </div>
           </div>

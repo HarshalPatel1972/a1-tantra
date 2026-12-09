@@ -7,7 +7,7 @@ export default function SessionsPage() {
     {
       id: "meditation",
       title: "Tantra Meditation Session",
-      image: "/images/Tantra-Meditation-Session.jpg",
+      image: "/images/Tantra-Meditation-Session.webp",
       description: "Deep meditative practices rooted in tantra.",
       details:
         "Explore guided Tantric meditations that help you access deeper states of consciousness and inner peace.",
@@ -15,7 +15,7 @@ export default function SessionsPage() {
     {
       id: "breathwork",
       title: "Tantric Breathwork Session",
-      image: "/images/Tantric-Breathwork-Session.jpg",
+      image: "/images/phases/breathing-process.jpg",
       description: "Pranayama techniques for energy activation.",
       details:
         "Learn pranayama techniques to awaken and circulate vital life force through your energetic body.",
@@ -23,7 +23,7 @@ export default function SessionsPage() {
     {
       id: "chakra",
       title: "Chakra Balancing Session",
-      image: "/images/Chakra-Balancing-Session.jpg",
+      image: "/images/Chakra-Balancing-Session.webp",
       description: "Align and balance your energy centers.",
       details:
         "Work with the seven chakras to clear blockages and harmonize your energetic system.",
@@ -31,7 +31,7 @@ export default function SessionsPage() {
     {
       id: "sound-healing",
       title: "Sound Healing + Tantra Flow",
-      image: "/images/Sound-Tantra.jpg",
+      image: "/images/Sound-Tantra.webp",
       description: "Sacred sounds for transformation.",
       details:
         "Experience the transformative power of sacred sounds, mantras, and vibrational healing.",
@@ -43,6 +43,14 @@ export default function SessionsPage() {
       description: "Custom-blended oil bodywork & mindful touch.",
       details:
         "Deeply restorative full-body strokes with our custom-blended tantric oil to calm your nervous system, release stored stress, and restore mind-body alignment.",
+    },
+    {
+      id: "healing-shower",
+      title: "Healing Shower Cleansing Ritual",
+      image: "/images/phases/healing-shower.jpg",
+      description: "Water, sea salt, rose petals & herbal scrubs.",
+      details:
+        "A sacred purification ritual utilizing warm water, healing sea salt, fresh flower petals, and herbal-based scrubs to renew the body and uplift positive energy.",
     },
   ];
 
@@ -90,7 +98,7 @@ export default function SessionsPage() {
                     </p>
                     <Link
                       href="/book-session"
-                      className="inline-block w-fit px-8 py-3 bg-linear-to-r from-accent-red to-deep-brown text-cream font-semibold rounded-sm hover:shadow-lg transition-all"
+                      className="inline-block w-fit px-8 py-3 bg-[#E44426] hover:bg-[#B8321B] text-white font-semibold rounded-sm hover:shadow-lg transition-colors"
                     >
                       BOOK NOW →
                     </Link>
@@ -101,17 +109,17 @@ export default function SessionsPage() {
           </div>
 
           {/* Additional Info */}
-          <div className="mt-16 p-8 bg-deep-brown text-cream rounded-lg">
-            <h3 className="serif-heading text-2xl font-bold mb-4">
+          <div className="mt-16 p-8 bg-[#2C201A] dark:bg-[#140F0D] text-[#F5ECE2] rounded-lg border border-[#D4AF37]/20">
+            <h3 className="serif-heading text-2xl font-bold mb-4 text-white">
               Custom Sessions
             </h3>
-            <p className="mb-6">
+            <p className="mb-6 text-[#F5ECE2]/85">
               Looking for a specific combination of practices? We offer
               personalized sessions tailored to your unique needs and goals.
             </p>
             <Link
               href="/contact"
-              className="inline-block px-6 py-2 bg-accent-red text-cream font-semibold rounded-sm hover:bg-soft-gold hover:text-deep-brown transition"
+              className="inline-block px-6 py-2.5 bg-[#E44426] text-white font-semibold rounded-sm hover:bg-[#D4AF37] hover:text-[#1C1614] transition-colors"
             >
               INQUIRE ABOUT CUSTOM SESSIONS
             </Link>

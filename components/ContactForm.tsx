@@ -108,7 +108,7 @@ export default function ContactForm() {
           value={formData.name}
           onChange={handleChange}
           required
-          className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red bg-white"
+          className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red bg-white text-deep-brown placeholder:text-deep-brown/45"
         />
       </div>
 
@@ -126,7 +126,7 @@ export default function ContactForm() {
           value={formData.email}
           onChange={handleChange}
           required
-          className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red bg-white"
+          className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red bg-white text-deep-brown placeholder:text-deep-brown/45"
         />
       </div>
 
@@ -144,7 +144,7 @@ export default function ContactForm() {
           value={formData.subject}
           onChange={handleChange}
           required
-          className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red bg-white"
+          className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red bg-white text-deep-brown placeholder:text-deep-brown/45"
         />
       </div>
 
@@ -162,14 +162,14 @@ export default function ContactForm() {
           onChange={handleChange}
           required
           rows={6}
-          className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red bg-white resize-none"
+          className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red bg-white text-deep-brown placeholder:text-deep-brown/45 resize-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full px-8 py-3 bg-accent-red text-cream font-semibold rounded-sm hover:bg-deep-brown transition disabled:opacity-50"
+        className="w-full px-8 py-3 bg-[#E44426] hover:bg-[#B8321B] text-white font-semibold rounded-sm transition-colors disabled:opacity-50 cursor-pointer"
       >
         {loading ? "Sending..." : "SEND MESSAGE"}
       </button>

@@ -56,6 +56,7 @@ export interface TantraPath {
   travel: string;
   link: string;
   icon: string;
+  cardImage: string;
   accent: string;
   journeyTitle: string;
   journeySubtitle: string;
@@ -86,6 +87,7 @@ export const TANTRA_PATHS: TantraPath[] = [
     travel: "Coordinated Across India",
     link: "/carya-tantra",
     icon: "🧘",
+    cardImage: "/images/Carya-Tantra.webp",
     accent: "#D4AF37",
     journeyTitle: "The Session Structure",
     journeySubtitle:
@@ -94,11 +96,13 @@ export const TANTRA_PATHS: TantraPath[] = [
       {
         min: "2 MIN",
         title: "Talk Session & Orientation",
+        image: "/images/phases/introduction.jpg",
         desc: "The session starts with a concise orientation in which the therapist outlines the approach, techniques, and structure of the session. This initial discussion is designed to create clarity, build trust, and ensure the client feels relaxed and well-informed about what to expect.",
       },
       {
         min: "30 MIN",
         title: "Welcome Hug (Standing Marma Touch)",
+        image: "/images/phases/welcome-hug.jpg",
         desc: "In this phase, the healing process begins with dry, rhythmic touch techniques performed while the client remains in a standing position. The therapist gently works on specific marma points (vital energy centers) to stimulate energy flow and prepare the body for deeper healing. These precise, non-oiled touches help activate the nervous system and promote grounding.",
       },
       {
@@ -186,6 +190,7 @@ export const TANTRA_PATHS: TantraPath[] = [
     travel: "Coordinated Across India",
     link: "/kriya-tantra",
     icon: "🕉️",
+    cardImage: "/images/Kriya-Tantra.webp",
     accent: "#E44426",
     journeyTitle: "The Session Structure",
     journeySubtitle:
@@ -194,16 +199,19 @@ export const TANTRA_PATHS: TantraPath[] = [
       {
         min: "2 MIN",
         title: "Talk Session",
+        image: "/images/phases/introduction.jpg",
         desc: "The session starts with a concise orientation in which the therapist outlines the approach, techniques, and structure of the session. This initial discussion is designed to create clarity, build trust, and ensure the client feels relaxed and well-informed.",
       },
       {
         min: "30 MIN",
         title: "Welcome Hug (Standing Marma Activation)",
+        image: "/images/phases/welcome-hug.jpg",
         desc: "Healing begins with dry, rhythmic touch techniques in a standing position. The therapist gently works on specific marma points to stimulate energy flow and prepare the body for deeper healing, promoting grounding and a receptive state.",
       },
       {
         min: "30 MIN",
         title: "Breathing & Energy Alignment",
+        image: "/images/phases/breathing-process.jpg",
         desc: "A bridge between physical sensations and subtle energy. Guided breathing techniques oxygenate the body, release stored tension, and calm the nervous system, priming the client for full energetic alignment.",
       },
       {
@@ -289,6 +297,7 @@ export const TANTRA_PATHS: TantraPath[] = [
     travel: "Coordinated Across India",
     link: "/yoga-tantra",
     icon: "🕯️",
+    cardImage: "/images/Yoga-Tantra.webp",
     accent: "#1D4ED8",
     journeyTitle: "The Session Structure",
     journeySubtitle:
@@ -297,11 +306,13 @@ export const TANTRA_PATHS: TantraPath[] = [
       {
         min: "2 MIN",
         title: "Introduction",
+        image: "/images/phases/introduction.jpg",
         desc: "The session begins with a brief introduction where the therapist explains the techniques and methods used. This helps the client feel comfortable and aware of the session's flow.",
       },
       {
         min: "30 MIN",
         title: "Healing Shower Ritual",
+        image: "/images/phases/healing-shower.jpg",
         desc: "In this tantra tradition, healing shower is a powerful cleansing and energy balancing ritual, which deliberately utilizes the natural forces of water, salt, rose petals, and herbal scrubs to renew the body and convert into positive energy. Water in tantra is not used as a medium of physical purification but is done throughout in the mind, the body, and the soul. In this treatment, warm/cold water is splashed on the entire body enriched with healing sea salt to get rid of negativity, fresh flower petals to attract positive energy, and natural scrubs made of natural ingredients in order to cleanse the skin and feel light and fresh.",
       },
       {
@@ -313,6 +324,7 @@ export const TANTRA_PATHS: TantraPath[] = [
       {
         min: "60 MIN",
         title: "Cuddle Session",
+        image: "/images/phases/cuddle-session.jpg",
         desc: "The final phase of the session involves professional cuddling. This includes a variety of comforting actions such as hugging positions, hand holding, eye gazing, and different cuddle positions. The session is personalized to the client's comfort level, ensuring a warm and nurturing experience.",
       },
     ],
@@ -392,6 +404,7 @@ export const TANTRA_PATHS: TantraPath[] = [
     travel: "Coordinated Across India",
     link: "/anuttarayoga-tantra",
     icon: "💕",
+    cardImage: "/images/Anuttarayoga-Tantra.webp",
     accent: "#7C3AED",
     journeyTitle: "The Session Structure",
     journeySubtitle:
@@ -400,21 +413,25 @@ export const TANTRA_PATHS: TantraPath[] = [
       {
         min: "2 MIN",
         title: "Introduction",
+        image: "/images/phases/introduction.jpg",
         desc: "The session begins with a brief introduction where the therapist explains the techniques and methods used. This helps the client feel comfortable and aware of the session's flow.",
       },
       {
         min: "20 MIN",
         title: "Welcome Hug",
+        image: "/images/phases/welcome-hug.jpg",
         desc: "In this process the body is gently introduced to the healing process of tantra therapy through light, dry touch, which helps activate important energy points. It works like an energetic welcome. The session is done in a standing position, allowing the therapist to better understand body posture, pressure points, and energy flow, while slowly helping the nervous system relax and become calm.",
       },
       {
         min: "30 MIN",
         title: "Healing Shower",
+        image: "/images/phases/healing-shower.jpg",
         desc: "In the tantra tradition, healing shower is a powerful cleansing ritual that utilizes the natural forces of water, salt, rose petals, and herbal-based scrubs to renew the body and convert into positive energy. In this treatment, a stream of warm water is splashed with sea salt to get rid of negativity, fresh flower petals to attract positive energy, and natural herbal scrubs.",
       },
       {
         min: "30 MIN",
         title: "Breathing Process",
+        image: "/images/phases/breathing-process.jpg",
         desc: "In the tantric tradition, breathing is considered the bridge between body, mind, and spirit. Through conscious, rhythmic breathing, energy is directed along the body's subtle channels, helping to release tension and awaken inner vitality. These breathing techniques not only deepen relaxation but also support emotional balance and spiritual integration.",
       },
       {
@@ -426,16 +443,19 @@ export const TANTRA_PATHS: TantraPath[] = [
       {
         min: "10 MIN",
         title: "Snacks Time",
+        image: "/images/phases/snacks-time.jpg",
         desc: "During this time, you will be served light snacks such as cashews, chips, and chocolates. This thoughtful pause enhances the overall experience, keeping you refreshed and balanced for the continuation of your calm.",
       },
       {
         min: "30 MIN",
         title: "Feathery Touches",
+        image: "/images/phases/feathery-touches.jpg",
         desc: "Feathery touches refer to extremely light, delicate sensory stimulations that mimic the whisper-soft sensation of a feather brushing against the skin. This specific type of tactile contact triggers the parasympathetic nervous system, moving the body out of fight-or-flight and into a deeply relaxed, restorative state.",
       },
       {
         min: "60 MIN",
         title: "Cuddle Session",
+        image: "/images/phases/cuddle-session.jpg",
         desc: "The final phase of the session involves professional cuddling. This includes a variety of comforting actions such as hugging, hand holding, eye gazing, and different cuddle positions. The session is personalized to the client's comfort level, ensuring a warm and good experience.",
       },
     ],

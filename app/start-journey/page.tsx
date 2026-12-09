@@ -173,7 +173,7 @@ Please send me personalized guidance to begin my Tantra journey.
                       setFormData({ ...formData, name: e.target.value })
                     }
                     required
-                    className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red"
+                    className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm bg-white text-deep-brown placeholder:text-deep-brown/45 focus:outline-none focus:ring-2 focus:ring-accent-red"
                   />
                 </div>
                 <div>
@@ -187,7 +187,7 @@ Please send me personalized guidance to begin my Tantra journey.
                       setFormData({ ...formData, email: e.target.value })
                     }
                     required
-                    className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm focus:outline-none focus:ring-2 focus:ring-accent-red"
+                    className="w-full px-4 py-3 border border-deep-brown/30 rounded-sm bg-white text-deep-brown placeholder:text-deep-brown/45 focus:outline-none focus:ring-2 focus:ring-accent-red"
                   />
                 </div>
               </div>
@@ -304,7 +304,7 @@ Please send me personalized guidance to begin my Tantra journey.
                 type="button"
                 onClick={() => setStep(Math.max(1, step - 1))}
                 disabled={step === 1 || loading}
-                className="px-8 py-4 border-4 border-[#3F2F27] text-[#3F2F27] font-black rounded-xl hover:bg-[#3F2F27] hover:text-white transition-all disabled:opacity-30 uppercase tracking-widest text-xs"
+                className="px-8 py-4 border-2 border-deep-brown text-deep-brown font-black rounded-xl hover:bg-deep-brown hover:text-cream transition-colors disabled:opacity-30 uppercase tracking-widest text-xs cursor-pointer"
               >
                 ← BACK
               </button>

@@ -48,7 +48,7 @@ export default function BookingPage() {
             </p>
           </div>
 
-          <div className="bg-white/40 backdrop-blur-md p-8 md:p-12 rounded-[2rem] border border-deep-brown/5 shadow-2xl shadow-deep-brown/5 mb-16">
+          <div className="bg-white dark:bg-surface-card p-8 md:p-12 rounded-[2rem] border border-deep-brown/10 shadow-2xl shadow-deep-brown/5 mb-16">
             <BookingForm />
           </div>
 

@@ -46,7 +46,7 @@ export default function ResourcesPage() {
             </p>
             <Link
               href="/#newsletter"
-              className="inline-block px-6 py-3 bg-accent-red text-cream font-semibold rounded-sm hover:bg-deep-brown transition"
+              className="inline-block px-6 py-3 bg-[#E44426] text-white font-semibold rounded-sm hover:bg-[#2C201A] transition-colors"
             >
               SUBSCRIBE
             </Link>

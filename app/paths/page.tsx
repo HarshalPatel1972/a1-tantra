@@ -20,7 +20,7 @@ export default function PathsPage() {
               <Link
                 key={path.id}
                 href={`/paths/${path.id}`}
-                className="group block p-8 border-2 border-deep-brown/20 hover:border-accent-red bg-white hover:bg-white/70 rounded-lg transition"
+                className="group block p-8 border-2 border-deep-brown/20 hover:border-accent-red bg-white dark:bg-surface-card rounded-lg transition-colors"
               >
                 <div className="text-5xl mb-4">{path.icon}</div>
                 <h2 className="serif-heading text-2xl font-bold text-deep-brown mb-3 group-hover:text-accent-red transition">
@@ -36,17 +36,17 @@ export default function PathsPage() {
             ))}
           </div>
 
-          <div className="mt-16 p-8 bg-deep-brown text-cream rounded-lg text-center">
-            <h3 className="serif-heading text-2xl font-bold mb-3">
+          <div className="mt-16 p-8 bg-[#2C201A] dark:bg-[#140F0D] text-[#F5ECE2] rounded-lg text-center border border-[#D4AF37]/20">
+            <h3 className="serif-heading text-2xl font-bold mb-3 text-white">
               Not sure where to start?
             </h3>
-            <p className="mb-6">
+            <p className="mb-6 text-[#F5ECE2]/85">
               Take our Tantra Path Quiz to discover which path aligns with your
               energy and intentions.
             </p>
             <Link
               href="/start-journey"
-              className="inline-block px-6 py-3 bg-accent-red hover:bg-soft-gold hover:text-deep-brown transition font-semibold rounded-sm text-cream"
+              className="inline-block px-6 py-3 bg-[#E44426] hover:bg-[#D4AF37] text-white hover:text-[#1C1614] transition-colors font-semibold rounded-sm"
             >
               TAKE THE QUIZ
             </Link>

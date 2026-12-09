@@ -62,7 +62,7 @@ export default function AboutPage() {
               { t: "Compassion", d: "Meeting every seeker where they are." },
               { t: "Safety", d: "Respectful and responsible discovery." }
             ].map((v, i) => (
-              <div key={i} className="p-6 bg-white/50 border border-deep-brown/5 rounded-2xl">
+              <div key={i} className="p-6 bg-white dark:bg-surface-card border border-deep-brown/10 rounded-2xl shadow-xs">
                 <h3 className="font-title text-xl font-bold text-accent-red mb-2">{v.t}</h3>
                 <p className="font-body text-deep-brown/70">{v.d}</p>
               </div>
@@ -70,9 +70,9 @@ export default function AboutPage() {
           </div>
 
           <div className="pt-12 text-center">
-             <Link
+              <Link
                 href="/contact"
-                className="inline-block px-10 py-5 bg-deep-brown text-cream font-black rounded-sm hover:bg-accent-red transition uppercase tracking-widest text-sm"
+                className="inline-block px-10 py-5 bg-[#2C201A] dark:bg-[#E44426] text-white font-black rounded-sm hover:bg-[#E44426] dark:hover:bg-[#B8321B] transition-colors uppercase tracking-widest text-sm"
               >
                 Connect With Us
               </Link>

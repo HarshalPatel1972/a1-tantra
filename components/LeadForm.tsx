@@ -134,7 +134,7 @@ export default function LeadForm({
           className="hidden"
         />
         <div>
-          <label htmlFor="lead-name" className="block text-[10px] font-black uppercase tracking-widest text-white/70 mb-1.5">
+          <label htmlFor="lead-name" className="block text-[10px] font-black uppercase tracking-widest text-white/90 mb-1.5">
             Full Name
           </label>
           <input
@@ -145,16 +145,16 @@ export default function LeadForm({
             value={formData.name}
             onChange={handleChange}
             required
-            className="w-full px-4 py-3 bg-white/10 hover:bg-white/15 focus:bg-white border-2 border-white/20 focus:border-[#E44426] rounded-xl focus:outline-none font-body text-sm font-bold text-white focus:text-[#3F2F27] focus:placeholder-[#3F2F27]/40 placeholder:text-white/40 transition-all"
+            className="w-full px-4 py-3 bg-white/15 hover:bg-white/20 focus:bg-[#FFFDF9] border-2 border-white/25 focus:border-[#E44426] rounded-xl focus:outline-none font-body text-sm font-bold text-white focus:text-[#3F2F27] focus:placeholder-[#3F2F27]/50 placeholder:text-white/60 transition-colors"
           />
         </div>
 
         <div>
-          <label htmlFor="lead-phone" className="block text-[10px] font-black uppercase tracking-widest text-white/70 mb-1.5">
+          <label htmlFor="lead-phone" className="block text-[10px] font-black uppercase tracking-widest text-white/90 mb-1.5">
             WhatsApp Number
           </label>
-          <div className="relative flex items-center">
-            <span className="absolute left-4 text-white/50 focus-within:text-deep-brown/50 font-bold border-r border-white/20 pr-3 select-none pointer-events-none text-sm">
+          <div className="relative flex items-center group">
+            <span className="absolute left-4 text-white/75 group-focus-within:text-[#3F2F27]/75 font-bold border-r border-white/25 group-focus-within:border-[#3F2F27]/20 pr-3 select-none pointer-events-none text-sm transition-colors">
               +91
             </span>
             <input
@@ -166,30 +166,30 @@ export default function LeadForm({
               value={formData.phone}
               onChange={handleChange}
               required
-              className="w-full pl-16 pr-4 py-3 bg-white/10 hover:bg-white/15 focus:bg-white border-2 border-white/20 focus:border-[#E44426] rounded-xl focus:outline-none font-body text-sm font-bold text-white focus:text-[#3F2F27] focus:placeholder-[#3F2F27]/40 placeholder:text-white/40 transition-all"
+              className="w-full pl-16 pr-4 py-3 bg-white/15 hover:bg-white/20 focus:bg-[#FFFDF9] border-2 border-white/25 focus:border-[#E44426] rounded-xl focus:outline-none font-body text-sm font-bold text-white focus:text-[#3F2F27] focus:placeholder-[#3F2F27]/50 placeholder:text-white/60 transition-colors"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="lead-goal" className="block text-[10px] font-black uppercase tracking-widest text-white/70 mb-1.5">
+          <label htmlFor="lead-goal" className="block text-[10px] font-black uppercase tracking-widest text-white/90 mb-1.5">
             Therapy Path
           </label>
-          <div className="relative">
+          <div className="relative group">
             <select
               id="lead-goal"
               name="goal"
               value={formData.goal}
               onChange={handleChange}
-              className="w-full px-4 py-3 pr-10 bg-white/10 hover:bg-white/15 focus:bg-white border-2 border-white/20 focus:border-[#E44426] rounded-xl focus:outline-none font-body text-sm font-bold text-white focus:text-[#3F2F27] appearance-none cursor-pointer transition-all"
+              className="w-full px-4 py-3 pr-10 bg-white/15 hover:bg-white/20 focus:bg-[#FFFDF9] border-2 border-white/25 focus:border-[#E44426] rounded-xl focus:outline-none font-body text-sm font-bold text-white focus:text-[#3F2F27] appearance-none cursor-pointer transition-colors"
             >
               {goals.map((g) => (
-                <option key={g} value={g} className="text-deep-brown bg-cream font-bold">
+                <option key={g} value={g} className="text-[#3F2F27] bg-[#FFF0DF] font-bold">
                   {g}
                 </option>
               ))}
             </select>
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/60 select-none">
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/80 group-focus-within:text-[#3F2F27] select-none transition-colors">
               <svg className="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
@@ -198,7 +198,7 @@ export default function LeadForm({
         </div>
 
         <div>
-          <label htmlFor="lead-city" className="block text-[10px] font-black uppercase tracking-widest text-white/70 mb-1.5">
+          <label htmlFor="lead-city" className="block text-[10px] font-black uppercase tracking-widest text-white/90 mb-1.5">
             Preferred City (Optional)
           </label>
           <input
@@ -208,7 +208,7 @@ export default function LeadForm({
             placeholder="e.g. Mumbai, Delhi, Bangalore"
             value={formData.city}
             onChange={handleChange}
-            className="w-full px-4 py-3 bg-white/10 hover:bg-white/15 focus:bg-white border-2 border-white/20 focus:border-[#E44426] rounded-xl focus:outline-none font-body text-sm font-bold text-white focus:text-[#3F2F27] focus:placeholder-[#3F2F27]/40 placeholder:text-white/40 transition-all"
+            className="w-full px-4 py-3 bg-white/15 hover:bg-white/20 focus:bg-[#FFFDF9] border-2 border-white/25 focus:border-[#E44426] rounded-xl focus:outline-none font-body text-sm font-bold text-white focus:text-[#3F2F27] focus:placeholder-[#3F2F27]/50 placeholder:text-white/60 transition-colors"
           />
         </div>
 
