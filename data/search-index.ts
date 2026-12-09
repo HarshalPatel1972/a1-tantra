@@ -63,10 +63,10 @@ export const searchIndex: SearchResult[] = [
     category: "Page",
   },
   {
-    title: "Book a Demo",
+    title: "Book Consultation",
     description:
-      "Ready to transform? Explore our tantra paths and start your journey.",
-    url: "/#tantra-paths",
+      "Ready to transform? Schedule a free 15-minute discovery call or request an in-person session.",
+    url: "/book-session",
     category: "Page",
   },
 

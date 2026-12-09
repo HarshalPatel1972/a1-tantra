@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { sendEmail } from "@/utils/emailjs";
+import { sendEmailDetailed } from "@/utils/emailjs";
+import { isValidEmail, isValidHumanName } from "@/lib/validation";
+import { trackContactForm } from "@/lib/gtag";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -9,6 +11,7 @@ export default function ContactForm() {
     email: "",
     subject: "",
     message: "",
+    website: "",
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -26,29 +29,35 @@ export default function ContactForm() {
     e.preventDefault();
     setError(null);
 
-    // --- SPAM PROTECTION ---
-    const nameRegex = /^[a-zA-Z\s\-']{2,50}$/;
-    if (!nameRegex.test(formData.name)) {
+    if (!isValidHumanName(formData.name)) {
       setError("Please enter a valid human name (letters only).");
+      return;
+    }
+
+    if (!isValidEmail(formData.email)) {
+      setError("Please enter a valid email address.");
       return;
     }
 
     setLoading(true);
 
     try {
-      const success = await sendEmail({
+      const result = await sendEmailDetailed({
+        type: "contact",
         from_name: formData.name,
         from_email: formData.email,
         subject: formData.subject,
         message: formData.message,
+        website: formData.website,
       });
 
-      if (success) {
+      if (result.ok) {
+        trackContactForm();
         setSubmitted(true);
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "", website: "" });
         setTimeout(() => setSubmitted(false), 5000);
       } else {
-         setError("Failed to send message. Please try again later.");
+         setError(result.error || "Failed to send message. Please try again later.");
       }
     } catch {
         setError("Network error occurred.");
@@ -59,6 +68,16 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="max-w-2xl mx-auto space-y-6">
+      <input
+        type="text"
+        name="website"
+        value={formData.website}
+        onChange={handleChange}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       {submitted && (
         <div className="p-4 bg-soft-gold/20 border border-soft-gold text-deep-brown rounded-lg flex items-center gap-3">
           <span className="text-xl">✨</span>

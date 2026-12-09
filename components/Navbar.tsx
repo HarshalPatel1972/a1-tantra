@@ -2,15 +2,19 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { searchIndex } from "@/data/search-index";
 import { trackPhoneCall, trackWhatsApp } from "@/lib/gtag";
 
+const LANDING_ROUTES = [
+  "/kriya-tantra",
+  "/carya-tantra",
+  "/yoga-tantra",
+  "/anuttarayoga-tantra",
+];
 
-// SVG Icon Components
 const SearchIcon = ({ className = "w-5 h-5" }) => (
   <svg
     className={className}
@@ -75,33 +79,6 @@ const ChevronDownIcon = ({ className = "w-4 h-4" }) => (
   </svg>
 );
 
-const Sparkles = ({
-  size = 16,
-  className = "",
-}: {
-  size?: number;
-  className?: string;
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-    <path d="M5 3v4" />
-    <path d="M19 17v4" />
-    <path d="M3 5h4" />
-    <path d="M17 19h4" />
-  </svg>
-);
-
-// Eye Comfort Mode Icons
 const SunIcon = ({ className = "w-5 h-5" }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
     <circle cx="12" cy="12" r="5" />
@@ -123,20 +100,27 @@ export default function Navbar() {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isExploreOpen, setIsExploreOpen] = useState(false);
-  const { isAuthenticated, user, logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const exploreRef = useRef<HTMLDivElement>(null);
 
-  // ALL hooks must be declared before any conditional returns — React Rules of Hooks
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Scroll listener — always registered, ignored on landing pages via isLandingPage check
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsExploreOpen(false);
+        setIsOpen(false);
+        setIsSearchFocused(false);
+        setIsSearchHovered(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const searchResults = useMemo(() => {
@@ -145,27 +129,20 @@ export default function Navbar() {
         .filter(
           (item) =>
             item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            item.description.toLowerCase().includes(searchQuery.toLowerCase()),
+            item.description.toLowerCase().includes(searchQuery.toLowerCase())
         )
         .slice(0, 5);
     }
     return [];
   }, [searchQuery]);
 
-  const isLandingPage = mounted && [
-    "/kriya-tantra",
-    "/carya-tantra",
-    "/yoga-tantra",
-    "/anuttarayoga-tantra"
-  ].includes(pathname);
+  const isLandingPage = LANDING_ROUTES.includes(pathname);
 
-  // Conditional returns are only allowed AFTER all hooks have been called
   if (isLandingPage) {
     return (
-      <nav className="fixed top-0 w-full z-50 transition-all duration-500 ease-out bg-cream/80 backdrop-blur-md border-b border-deep-brown/10 shadow-lg">
+      <nav className="fixed top-0 w-full z-50 transition-colors duration-300 ease-out bg-cream/80 backdrop-blur-md border-b border-deep-brown/10 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between">
-            {/* Logo */}
             <Link
               href="/"
               className="font-bold tracking-tight text-brand-blue select-none flex items-center gap-2 text-[20px] sm:text-[24px]"
@@ -186,14 +163,11 @@ export default function Navbar() {
               <span>A1 TANTRA</span>
             </Link>
 
-            {/* Direct CTAs */}
             <div className="flex items-center gap-4">
               <a
                 href="tel:+919217821866"
-                onClick={() => {
-                  trackPhoneCall();
-                }}
-                className="hidden sm:inline-flex items-center gap-2 text-deep-brown font-nav text-xs font-bold uppercase tracking-wider border border-deep-brown/20 rounded-xl px-4 py-2 hover:bg-deep-brown hover:text-cream transition cursor-pointer"
+                onClick={() => trackPhoneCall()}
+                className="hidden sm:inline-flex items-center gap-2 text-deep-brown font-nav text-xs font-bold uppercase tracking-wider border border-deep-brown/20 rounded-xl px-4 py-2 hover:bg-deep-brown hover:text-cream transition-colors cursor-pointer"
               >
                 📞 Call Now
               </a>
@@ -201,10 +175,8 @@ export default function Navbar() {
                 href="https://wa.me/919217821866"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => {
-                  trackWhatsApp();
-                }}
-                className="inline-flex items-center gap-2 bg-[#25D366] text-white font-nav text-xs font-bold uppercase tracking-wider rounded-xl px-4 py-2 hover:bg-emerald-600 transition shadow-md cursor-pointer"
+                onClick={() => trackWhatsApp()}
+                className="inline-flex items-center gap-2 bg-[#25D366] text-white font-nav text-xs font-bold uppercase tracking-wider rounded-xl px-4 py-2 hover:bg-emerald-600 transition-colors shadow-md cursor-pointer"
               >
                 💬 WhatsApp
               </a>
@@ -217,12 +189,12 @@ export default function Navbar() {
 
   const handleSmoothScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
+    href: string
   ) => {
     if (href.startsWith("#")) {
-      e.preventDefault();
       const element = document.querySelector(href);
       if (element) {
+        e.preventDefault();
         element.scrollIntoView({ behavior: "smooth" });
       }
     }
@@ -232,34 +204,32 @@ export default function Navbar() {
     { label: "SESSIONS", href: "/sessions" },
     { label: "HEALING", href: "/therapies" },
     { label: "ADVISORY", href: "/advisory" },
-    { label: "TANTRA PATHS", href: "#tantra-paths" },
-    { label: "GUIDES", href: "#guides" },
-    { label: "REVIEWS", href: "#reviews" },
+    { label: "TANTRA PATHS", href: "/#tantra-paths" },
+    { label: "REVIEWS", href: "/#reviews" },
   ];
 
   return (
     <nav
       className={`
-        fixed top-0 w-full z-50 transition-all duration-500 ease-out
+        fixed top-0 w-full z-50 transition-colors duration-300 ease-out
         ${
           scrolled || isOpen
-            ? "bg-stone-100/80 backdrop-blur-md border-b border-deep-brown/10 shadow-lg"
+            ? "bg-stone-100/85 backdrop-blur-md border-b border-deep-brown/10 shadow-lg"
             : "bg-cream/80 backdrop-blur-md border-transparent"
         }
       `}
     >
       {/* DESKTOP NAVBAR */}
-      <div className="hidden md:flex relative w-full h-[90px] xl:h-[100px] items-center px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
-        {/* LEFT SIDE - LOGO & TITLE */}
+      <div className="hidden md:flex relative w-full h-[84px] xl:h-[92px] items-center px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
         <Link
           href="/"
           className={`
             font-bold tracking-tight text-brand-blue select-none shrink-0 flex items-center pt-1 gap-2 md:gap-2.5 lg:gap-3 xl:gap-3.5
-            transition-all duration-700 ease-out leading-none
+            transition-all duration-300 ease-out leading-none
             ${
               scrolled
                 ? "text-[24px] md:text-[28px] lg:text-[32px] xl:text-[36px]"
-                : "text-[32px] md:text-[40px] lg:text-[48px] xl:text-[54px]"
+                : "text-[30px] md:text-[36px] lg:text-[44px] xl:text-[50px]"
             }
           `}
           style={{
@@ -274,10 +244,10 @@ export default function Navbar() {
             width={80}
             height={80}
             priority
-            className={`shrink-0 transition-all duration-700 ease-out object-contain relative -top-[0.05em] ${
+            className={`shrink-0 object-contain transition-all duration-300 ${
               scrolled
-                ? "w-6 md:w-8 lg:w-10 xl:w-12 h-6 md:h-8 lg:h-10 xl:h-12"
-                : "w-10 md:w-[54px] lg:w-[68px] xl:w-20 h-10 md:h-[54px] lg:h-[68px] xl:h-20"
+                ? "w-9 md:w-10 lg:w-11 xl:w-12 h-9 md:h-10 lg:h-11 xl:h-12"
+                : "w-10 md:w-12 lg:w-14 xl:w-16 h-10 md:h-12 lg:h-14 xl:h-16"
             }`}
           />
           <span>A1 TANTRA</span>
@@ -294,11 +264,23 @@ export default function Navbar() {
 
           {/* EXPLORE DROPDOWN */}
           <div
-            className="relative group py-4"
+            ref={exploreRef}
+            className="relative py-4"
             onMouseEnter={() => setIsExploreOpen(true)}
             onMouseLeave={() => setIsExploreOpen(false)}
+            onBlur={(e) => {
+              if (!exploreRef.current?.contains(e.relatedTarget as Node)) {
+                setIsExploreOpen(false);
+              }
+            }}
           >
-            <button className="flex items-center gap-1 font-nav text-[12px] lg:text-[14px] xl:text-[15px] font-bold uppercase tracking-widest text-deep-brown group-hover:text-accent-red transition-colors duration-200 whitespace-nowrap">
+            <button
+              type="button"
+              aria-expanded={isExploreOpen}
+              aria-haspopup="true"
+              onClick={() => setIsExploreOpen((prev) => !prev)}
+              className="flex items-center gap-1 font-nav text-[12px] lg:text-[14px] xl:text-[15px] font-bold uppercase tracking-widest text-deep-brown hover:text-accent-red transition-colors duration-200 whitespace-nowrap cursor-pointer"
+            >
               EXPLORE{" "}
               <ChevronDownIcon
                 className={`w-4 h-4 transition-transform duration-300 ${
@@ -307,9 +289,8 @@ export default function Navbar() {
               />
             </button>
 
-            {/* Dropdown Menu */}
             <div
-              className={`absolute top-[85%] left-1/2 -translate-x-1/2 w-56 bg-white border border-deep-brown/10 shadow-xl rounded-md overflow-hidden transition-all duration-300 transform origin-top ${
+              className={`absolute top-[85%] left-1/2 -translate-x-1/2 w-56 bg-white border border-deep-brown/10 shadow-xl rounded-md overflow-hidden transition-[opacity,transform] duration-200 transform origin-top ${
                 isExploreOpen
                   ? "opacity-100 scale-100 translate-y-0"
                   : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
@@ -335,7 +316,7 @@ export default function Navbar() {
 
           {/* EXPANDING SEARCH BAR */}
           <div
-            className={`relative flex items-center h-10 transition-all duration-500 ease-in-out px-3 rounded-md overflow-hidden ${
+            className={`relative flex items-center h-10 transition-[width,background-color] duration-300 ease-out px-3 rounded-md overflow-hidden ${
               isSearchHovered || isSearchFocused || searchQuery
                 ? "w-48 lg:w-64 bg-stone-200"
                 : "w-10 bg-transparent"
@@ -344,7 +325,7 @@ export default function Navbar() {
             onMouseLeave={() => setIsSearchHovered(false)}
           >
             <SearchIcon
-              className={`shrink-0 w-[18px] lg:w-[22px] h-[18px] lg:h-[22px] transition-colors duration-300 ${
+              className={`shrink-0 w-[18px] lg:w-[22px] h-[18px] lg:h-[22px] transition-colors duration-200 ${
                 isSearchHovered || isSearchFocused || searchQuery
                   ? "text-deep-brown"
                   : "text-deep-brown hover:text-accent-red cursor-pointer"
@@ -352,12 +333,13 @@ export default function Navbar() {
             />
             <input
               type="text"
+              aria-label="Search site"
               placeholder="Search..."
               value={searchQuery}
               onFocus={() => setIsSearchFocused(true)}
               onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`ml-2 bg-transparent border-none outline-none text-sm font-nav font-medium text-deep-brown placeholder-deep-brown/50 w-full transition-opacity duration-300 ${
+              className={`ml-2 bg-transparent border-none outline-none text-sm font-nav font-medium text-deep-brown placeholder-deep-brown/50 w-full transition-opacity duration-200 ${
                 isSearchHovered || isSearchFocused || searchQuery
                   ? "opacity-100"
                   : "opacity-0"
@@ -397,71 +379,44 @@ export default function Navbar() {
               </div>
             )}
 
-          {/* Auth Section */}
-          {isAuthenticated ? (
-            <div className="flex gap-4 items-center">
-              {/* Eye Comfort Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="relative w-10 h-10 flex items-center justify-center rounded-full text-deep-brown hover:text-accent-red transition-all duration-300 hover:bg-deep-brown/5"
-                aria-label={isDark ? "Switch to light mode" : "Switch to eye comfort mode"}
-                title={isDark ? "Light Mode" : "Eye Comfort Mode"}
-              >
-                <span className={`absolute transition-all duration-500 ${isDark ? 'opacity-0 rotate-90 scale-0' : 'opacity-100 rotate-0 scale-100'}`}>
-                  <MoonIcon className="w-[18px] lg:w-[20px] h-[18px] lg:h-[20px]" />
-                </span>
-                <span className={`absolute transition-all duration-500 ${isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-0'}`}>
-                  <SunIcon className="w-[18px] lg:w-[20px] h-[18px] lg:h-[20px]" />
-                </span>
-              </button>
-              <div className="text-[12px] lg:text-[14px] text-deep-brown font-semibold">
-                {user?.name?.split(" ")[0]}
-              </div>
-              <button
-                onClick={logout}
-                className="font-nav text-[12px] lg:text-[14px] font-semibold uppercase tracking-widest text-deep-brown hover:text-brand-blue transition-colors duration-200"
-              >
-                Logout
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-4 lg:gap-6">
-              {/* Eye Comfort Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="relative w-10 h-10 flex items-center justify-center rounded-full text-deep-brown hover:text-accent-red transition-all duration-300 hover:bg-deep-brown/5"
-                aria-label={isDark ? "Switch to light mode" : "Switch to eye comfort mode"}
-                title={isDark ? "Light Mode" : "Eye Comfort Mode"}
-              >
-                <span className={`absolute transition-all duration-500 ${isDark ? 'opacity-0 rotate-90 scale-0' : 'opacity-100 rotate-0 scale-100'}`}>
-                  <MoonIcon className="w-[18px] lg:w-[20px] h-[18px] lg:h-[20px]" />
-                </span>
-                <span className={`absolute transition-all duration-500 ${isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-0'}`}>
-                  <SunIcon className="w-[18px] lg:w-[20px] h-[18px] lg:h-[20px]" />
-                </span>
-              </button>
-              <Link
-                href="/auth/login"
-                className="font-nav text-[12px] lg:text-[14px] xl:text-[15px] font-semibold uppercase tracking-widest text-deep-brown hover:text-accent-red transition-colors duration-200 whitespace-nowrap"
-              >
-                Login
-              </Link>
-              <Link
-                href="/book-session"
-                className="font-nav text-[12px] lg:text-[14px] xl:text-[15px] font-black uppercase tracking-[0.15em] px-8 py-3.5 text-white rounded-xl relative overflow-hidden group whitespace-nowrap transition-all duration-300 active:scale-95 shadow-xl border-2 border-[#1e3a8a] flex items-center justify-center"
-                style={{ backgroundColor: "#1D4ED8" }}
-              >
-                <span className="absolute inset-0 bg-black/20 translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-500 pointer-events-none"></span>
-                <span className="relative z-10">REQUEST THERAPY SESSION</span>
-              </Link>
-            </div>
-          )}
+          <div className="flex items-center gap-4 lg:gap-5">
+            {/* Eye Comfort Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="relative w-10 h-10 flex items-center justify-center rounded-full text-deep-brown hover:text-accent-red transition-colors duration-200 hover:bg-deep-brown/5 cursor-pointer"
+              aria-label={isDark ? "Switch to light mode" : "Switch to eye comfort mode"}
+              title={isDark ? "Light Mode" : "Eye Comfort Mode"}
+            >
+              <span className={`absolute transition-[opacity,transform] duration-300 ${isDark ? "opacity-0 rotate-90 scale-0" : "opacity-100 rotate-0 scale-100"}`}>
+                <MoonIcon className="w-[18px] lg:w-[20px] h-[18px] lg:h-[20px]" />
+              </span>
+              <span className={`absolute transition-[opacity,transform] duration-300 ${isDark ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-0"}`}>
+                <SunIcon className="w-[18px] lg:w-[20px] h-[18px] lg:h-[20px]" />
+              </span>
+            </button>
+
+            <Link
+              href="/contact"
+              className="font-nav text-[12px] lg:text-[14px] xl:text-[15px] font-semibold uppercase tracking-widest text-deep-brown hover:text-accent-red transition-colors duration-200 whitespace-nowrap"
+            >
+              Contact
+            </Link>
+
+            <Link
+              href="/book-session"
+              className="font-nav text-[12px] lg:text-[14px] xl:text-[15px] font-black uppercase tracking-[0.15em] px-7 py-3.5 text-white rounded-xl relative overflow-hidden group whitespace-nowrap transition-transform duration-200 active:scale-95 shadow-xl border-2 border-[#1e3a8a] flex items-center justify-center"
+              style={{ backgroundColor: "#1D4ED8" }}
+            >
+              <span className="absolute inset-0 bg-black/20 translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-500 pointer-events-none" />
+              <span className="relative z-10">REQUEST THERAPY SESSION</span>
+            </Link>
+          </div>
         </div>
       </div>
 
       {/* MOBILE NAVBAR */}
       <div className="md:hidden flex relative w-full px-5 py-3 items-center justify-between">
-        {/* MOBILE LOGO - LEFT */}
         <Link
           href="/"
           className="font-black text-2xl sm:text-3xl text-brand-blue flex items-center pt-1 gap-2 leading-none"
@@ -481,46 +436,43 @@ export default function Navbar() {
           <span className="tracking-tighter uppercase">A1 TANTRA</span>
         </Link>
 
-        {/* MOBILE RIGHT ICONS */}
-        <div className="flex gap-4 items-center">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="relative w-8 h-8 flex items-center justify-center rounded-full text-deep-brown dark:text-cream hover:text-accent-red transition-colors duration-200 cursor-pointer"
+            aria-label={isDark ? "Switch to light mode" : "Switch to eye comfort mode"}
+          >
+            <span className={`absolute transition-[opacity,transform] duration-300 ${isDark ? "opacity-0 rotate-90 scale-0" : "opacity-100 rotate-0 scale-100"}`}>
+              <MoonIcon className="w-[18px] h-[18px]" />
+            </span>
+            <span className={`absolute transition-[opacity,transform] duration-300 ${isDark ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-0"}`}>
+              <SunIcon className="w-[18px] h-[18px]" />
+            </span>
+          </button>
 
-          <div className="flex items-center gap-3">
-            {/* Eye Comfort Toggle (Mobile) */}
-            <button
-              onClick={toggleTheme}
-              className="relative w-8 h-8 flex items-center justify-center rounded-full text-deep-brown dark:text-cream hover:text-accent-red transition-all duration-300"
-              aria-label={isDark ? "Switch to light mode" : "Switch to eye comfort mode"}
-            >
-              <span className={`absolute transition-all duration-500 ${isDark ? 'opacity-0 rotate-90 scale-0' : 'opacity-100 rotate-0 scale-100'}`}>
-                <MoonIcon className="w-[18px] h-[18px]" />
-              </span>
-              <span className={`absolute transition-all duration-500 ${isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-0'}`}>
-                <SunIcon className="w-[18px] h-[18px]" />
-              </span>
-            </button>
+          <button
+            type="button"
+            onClick={() => setIsSearchHovered(!isSearchHovered)}
+            className="text-deep-brown dark:text-cream hover:text-accent-red transition-colors p-1 cursor-pointer"
+            aria-label="Search"
+          >
+            <SearchIcon className="w-5 h-5" />
+          </button>
 
-            {/* Mobile Search Toggle */}
-            <button
-              onClick={() => setIsSearchHovered(!isSearchHovered)}
-              className="text-deep-brown dark:text-cream hover:text-accent-red transition-colors p-1"
-              aria-label="Search"
-            >
-              <SearchIcon className="w-5 h-5" />
-            </button>
-
-            {/* Mobile Menu Toggle */}
-            <button
-              className="text-deep-brown dark:text-cream hover:text-accent-red transition-colors p-1"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label="Toggle menu"
-            >
-              {isOpen ? (
-                <CloseIcon className="w-6 h-6" />
-              ) : (
-                <HamburgerIcon className="w-6 h-6" />
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="text-deep-brown dark:text-cream hover:text-accent-red transition-colors p-1 cursor-pointer"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-label="Toggle menu"
+          >
+            {isOpen ? (
+              <CloseIcon className="w-6 h-6" />
+            ) : (
+              <HamburgerIcon className="w-6 h-6" />
+            )}
+          </button>
         </div>
       </div>
 
@@ -532,6 +484,7 @@ export default function Navbar() {
             <input
               type="text"
               autoFocus
+              aria-label="Search site"
               placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -539,7 +492,6 @@ export default function Navbar() {
             />
           </div>
 
-          {/* MOBILE SEARCH RESULTS */}
           {searchResults.length > 0 && (
             <div className="mt-2 bg-stone-100 rounded-md overflow-hidden border border-deep-brown/5 shadow-lg">
               {searchResults.map((result, idx) => (
@@ -572,74 +524,52 @@ export default function Navbar() {
 
       {/* MOBILE DROPDOWN MENU */}
       <div
-        className={`md:hidden bg-cream/95 backdrop-blur-lg border-t border-deep-brown/10 overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
+        className={`md:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-out bg-cream/95 backdrop-blur-lg border-t border-deep-brown/10 ${
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
         }`}
       >
-        <div className="px-6 py-6 space-y-1">
-          {/* Main Links */}
-          <Link
-            href="/about"
-            className="block font-nav text-lg font-semibold uppercase tracking-[0.2em] text-deep-brown hover:text-accent-red py-3 transition-colors"
-            onClick={() => setIsOpen(false)}
-          >
-            ABOUT
-          </Link>
-
-          {navLinks.map((link) => (
+        <div className="overflow-hidden">
+          <div className="px-6 py-6 space-y-1">
             <Link
-              key={link.href}
-              href={link.href}
-              onClick={(e) => {
-                handleSmoothScroll(e, link.href);
-                setIsOpen(false);
-              }}
+              href="/about"
               className="block font-nav text-lg font-semibold uppercase tracking-[0.2em] text-deep-brown hover:text-accent-red py-3 transition-colors"
+              onClick={() => setIsOpen(false)}
             >
-              {link.label}
+              ABOUT
             </Link>
-          ))}
 
-          {/* Auth/Action Section */}
-          <div className="pt-6 mt-6 border-t border-deep-brown/10 space-y-4">
-            {isAuthenticated ? (
-              <>
-                <div className="text-sm font-semibold text-deep-brown/60 uppercase tracking-widest">
-                  Account
-                </div>
-                <div className="font-nav text-lg text-deep-brown font-bold uppercase transition-colors">
-                  {user?.name}
-                </div>
-                <button
-                  onClick={() => {
-                    logout();
-                    setIsOpen(false);
-                  }}
-                  className="block w-full text-left font-nav text-lg font-semibold uppercase tracking-[0.2em] text-accent-red py-2"
-                >
-                  Logout
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/auth/login"
-                  className="block font-nav text-lg font-semibold uppercase tracking-[0.2em] text-deep-brown hover:text-accent-red py-2 transition-colors"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Login
-                </Link>
-                <Link
-                  href="/book-session"
-                  className="block w-full text-center py-4 bg-brand-blue text-white font-bold uppercase tracking-[0.15em] rounded-md relative overflow-hidden group active:scale-[0.98] transition-all"
-                  style={{ backgroundColor: 'var(--color-brand-blue, #1D4ED8)' }}
-                  onClick={() => setIsOpen(false)}
-                >
-                  <span className="absolute inset-0 bg-black translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] pointer-events-none"></span>
-                  <span className="relative z-10">REQUEST THERAPY SESSION</span>
-                </Link>
-              </>
-            )}
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={(e) => {
+                  handleSmoothScroll(e, link.href);
+                  setIsOpen(false);
+                }}
+                className="block font-nav text-lg font-semibold uppercase tracking-[0.2em] text-deep-brown hover:text-accent-red py-3 transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+
+            <div className="pt-6 mt-6 border-t border-deep-brown/10 space-y-4">
+              <Link
+                href="/contact"
+                className="block font-nav text-lg font-semibold uppercase tracking-[0.2em] text-deep-brown hover:text-accent-red py-2 transition-colors"
+                onClick={() => setIsOpen(false)}
+              >
+                Contact
+              </Link>
+              <Link
+                href="/book-session"
+                className="block w-full text-center py-4 bg-brand-blue text-white font-bold uppercase tracking-[0.15em] rounded-md relative overflow-hidden group active:scale-[0.98] transition-transform"
+                style={{ backgroundColor: "var(--color-brand-blue, #1D4ED8)" }}
+                onClick={() => setIsOpen(false)}
+              >
+                <span className="absolute inset-0 bg-black translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] pointer-events-none" />
+                <span className="relative z-10">REQUEST THERAPY SESSION</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

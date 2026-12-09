@@ -39,7 +39,7 @@ export default function FAQSection({ dark = false, accentColor = "#E44426" }: FA
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <p className="font-nav text-xs font-black uppercase tracking-[0.3em] mb-3" style={{ color: accentColor }}>
-              Questions & Answers
+              Questions &amp; Answers
             </p>
             <h2 className="font-title text-4xl md:text-5xl font-bold mb-4 leading-tight" style={{ color: "rgba(255,255,255,0.95)" }}>
               Frequently Asked Questions
@@ -50,20 +50,21 @@ export default function FAQSection({ dark = false, accentColor = "#E44426" }: FA
             <div className="w-20 h-1 mx-auto mt-6 rounded-full" style={{ background: accentColor }} />
           </div>
 
-          {/* Accordion List */}
           <div className="space-y-4 max-w-3xl mx-auto">
             {faqs.map((faq, idx) => {
               const isOpen = activeIndex === idx;
               return (
                 <div
-                  key={idx}
-                  className="rounded-2xl overflow-hidden transition-all duration-300"
+                  key={faq.q}
+                  className="rounded-2xl overflow-hidden transition-colors duration-300"
                   style={{
                     background: "rgba(255,255,255,0.05)",
                     border: `1px solid ${isOpen ? accentColor + "40" : "rgba(255,255,255,0.1)"}`,
                   }}
                 >
                   <button
+                    type="button"
+                    aria-expanded={isOpen}
                     onClick={() => toggleFAQ(idx)}
                     className="w-full text-left px-6 py-5 flex justify-between items-center gap-4 cursor-pointer"
                   >
@@ -72,31 +73,32 @@ export default function FAQSection({ dark = false, accentColor = "#E44426" }: FA
                     </span>
                     <span className="transition-transform duration-300 shrink-0 select-none" style={{ color: accentColor }}>
                       <svg
-                        className={`w-6 h-6 transform ${isOpen ? "rotate-180" : ""}`}
+                        className={`w-6 h-6 transform transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2.5}
-                          d="M19 9l-7 7-7-7"
-                        />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                       </svg>
                     </span>
                   </button>
 
-                  {/* Answer panel with transition */}
                   <div
-                    className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                      isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                     }`}
-                    style={{ borderTop: isOpen ? "1px solid rgba(255,255,255,0.08)" : "none" }}
                   >
-                    <p className="px-6 py-5 font-body text-sm sm:text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
-                      {faq.a}
-                    </p>
+                    <div className="overflow-hidden">
+                      <p
+                        className="px-6 py-5 font-body text-sm sm:text-base leading-relaxed"
+                        style={{
+                          color: "rgba(255,255,255,0.65)",
+                          borderTop: "1px solid rgba(255,255,255,0.08)",
+                        }}
+                      >
+                        {faq.a}
+                      </p>
+                    </div>
                   </div>
                 </div>
               );
@@ -115,7 +117,7 @@ export default function FAQSection({ dark = false, accentColor = "#E44426" }: FA
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <p className="text-accent-red font-nav text-xs font-black uppercase tracking-[0.3em] mb-3">
-            Questions & Answers
+            Questions &amp; Answers
           </p>
           <h2 className="font-title text-4xl md:text-5xl font-bold text-deep-brown mb-4 leading-tight">
             Frequently Asked Questions
@@ -123,51 +125,48 @@ export default function FAQSection({ dark = false, accentColor = "#E44426" }: FA
           <p className="font-body text-deep-brown/60 max-w-xl mx-auto text-base">
             Find answers to common questions about in-person sessions, locations, and booking procedures.
           </p>
-          <div className="w-20 h-1 bg-accent-red mx-auto mt-6 rounded-full"></div>
+          <div className="w-20 h-1 bg-accent-red mx-auto mt-6 rounded-full" />
         </div>
 
-        {/* Accordion List */}
         <div className="space-y-4 max-w-3xl mx-auto">
           {faqs.map((faq, idx) => {
             const isOpen = activeIndex === idx;
             return (
-              <div 
-                key={idx} 
-                className="bg-white border border-deep-brown/5 rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md"
+              <div
+                key={faq.q}
+                className="bg-white border border-deep-brown/5 rounded-2xl overflow-hidden transition-shadow duration-300 shadow-sm hover:shadow-md"
               >
                 <button
+                  type="button"
+                  aria-expanded={isOpen}
                   onClick={() => toggleFAQ(idx)}
                   className="w-full text-left px-6 py-5 flex justify-between items-center gap-4 cursor-pointer"
                 >
                   <span className="font-title text-lg sm:text-xl font-bold text-deep-brown hover:text-accent-red transition-colors">
                     {faq.q}
                   </span>
-                  <span className="text-accent-red transition-transform duration-300 shrink-0 select-none">
+                  <span className="text-accent-red shrink-0 select-none">
                     <svg
-                      className={`w-6 h-6 transform ${isOpen ? "rotate-180" : ""}`}
+                      className={`w-6 h-6 transform transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M19 9l-7 7-7-7"
-                      />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                     </svg>
                   </span>
                 </button>
 
-                {/* Answer panel with transition */}
                 <div
-                  className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                    isOpen ? "max-h-[500px] opacity-100 border-t border-deep-brown/5" : "max-h-0 opacity-0"
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
-                  <p className="px-6 py-5 font-body text-sm sm:text-base text-deep-brown/75 leading-relaxed bg-cream/10">
-                    {faq.a}
-                  </p>
+                  <div className="overflow-hidden">
+                    <p className="px-6 py-5 font-body text-sm sm:text-base text-deep-brown/75 leading-relaxed bg-cream/10 border-t border-deep-brown/5">
+                      {faq.a}
+                    </p>
+                  </div>
                 </div>
               </div>
             );

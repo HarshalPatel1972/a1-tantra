@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 
-export default function JsonLd({ data }: { data: any }) {
+export default function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"

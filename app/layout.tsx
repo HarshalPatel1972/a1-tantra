@@ -1,35 +1,31 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, Cormorant_Garamond } from "next/font/google";
+import Script from "next/script";
+import { Playfair_Display, Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CallMeButton from "@/components/CallMeButton";
-import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 import MobileStickyBook from "@/components/MobileStickyBook";
-// import AnimatedGradientBg from "@/components/AnimatedGradientBg";
+import { GOOGLE_TAG_ID } from "@/lib/gtag";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "600", "700", "800", "900"],
 });
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
-
-// Bigilla Display - Custom serif typeface
-// Note: To use Bigilla Display, add the font files to /public/fonts/
-// Then uncomment the @font-face rule in globals.css
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://a1-tantra.vercel.app";
@@ -76,22 +72,33 @@ export default function RootLayout({
         {/* Prevent flash of wrong theme on load */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('a1tantra-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()`
+            __html: `(function(){try{var t=localStorage.getItem('a1tantra-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()`,
           }}
         />
       </head>
       <body
         className={`${playfair.variable} ${cormorant.variable} ${inter.variable} antialiased font-sans bg-cream text-deep-brown`}
       >
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', '${GOOGLE_TAG_ID}');
+          `}
+        </Script>
+
         <ThemeProvider>
-          <AuthProvider>
-            {/* <AnimatedGradientBg /> */}
-            <Navbar />
-            <main className="pt-24 md:pt-32 relative">{children}</main>
-            <CallMeButton />
-            <ExitIntentPopup />
-            <MobileStickyBook />
-          </AuthProvider>
+          <Navbar />
+          <main className="pt-20 md:pt-24 relative">{children}</main>
+          <CallMeButton />
+          <ExitIntentPopup />
+          <MobileStickyBook />
         </ThemeProvider>
       </body>
     </html>

@@ -1,5 +1,4 @@
-"use client";
-
+import Link from "next/link";
 import Footer from "@/components/Footer";
 
 export default function TherapiesPage() {
@@ -41,10 +40,15 @@ export default function TherapiesPage() {
           </div>
 
           <div className="mt-12 p-8 bg-accent-red text-cream rounded-lg text-center">
-            <p>
-              More therapy offerings coming soon. Contact us for custom
-              sessions.
+            <p className="mb-4 font-semibold">
+              Looking for a tailored in-person therapy session in your city?
             </p>
+            <Link
+              href="/book-session"
+              className="inline-block px-6 py-3 bg-white text-deep-brown font-nav text-xs font-black uppercase tracking-widest rounded-xl hover:bg-cream transition-colors"
+            >
+              Book Free Discovery Call →
+            </Link>
           </div>
         </div>
       </div>

@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Footer from "@/components/Footer";
-import { sendEmail } from "@/utils/emailjs";
+import { sendEmailDetailed } from "@/utils/emailjs";
+import { isValidEmail, isValidHumanName } from "@/lib/validation";
+import { trackJourney } from "@/lib/gtag";
 
 export default function StartJourneyPage() {
   const [step, setStep] = useState(1);
@@ -12,9 +14,11 @@ export default function StartJourneyPage() {
     experience: "beginner",
     goals: [] as string[],
     resonance: "",
+    website: "",
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const goals = [
     "Inner Peace & Meditation",
@@ -47,13 +51,27 @@ export default function StartJourneyPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
+
+    if (!isValidHumanName(formData.name)) {
+      setError("Please enter a valid human name.");
+      return;
+    }
+
+    if (!isValidEmail(formData.email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const success = await sendEmail({
+      const result = await sendEmailDetailed({
+        type: "journey",
         from_name: formData.name,
         from_email: formData.email,
         subject: "Start Your Tantra Journey",
+        website: formData.website,
         message: `
 Experience Level: ${formData.experience}
 Goals: ${formData.goals.join(", ")}
@@ -63,7 +81,8 @@ Please send me personalized guidance to begin my Tantra journey.
         `,
       });
 
-      if (success) {
+      if (result.ok) {
+        trackJourney();
         setSubmitted(true);
         setTimeout(() => {
           setStep(1);
@@ -73,9 +92,12 @@ Please send me personalized guidance to begin my Tantra journey.
             experience: "beginner",
             goals: [],
             resonance: "",
+            website: "",
           });
           setSubmitted(false);
         }, 5000);
+      } else {
+        setError(result.error || "Unable to send your request. Please try again.");
       }
     } finally {
       setLoading(false);
@@ -117,7 +139,23 @@ Please send me personalized guidance to begin my Tantra journey.
             </div>
           )}
 
+          {error && (
+            <div className="mb-8 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg text-center text-sm font-bold">
+              {error}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-8">
+            <input
+              type="text"
+              name="website"
+              value={formData.website}
+              onChange={(e) => setFormData((prev) => ({ ...prev, website: e.target.value }))}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             {/* Step 1: Basic Info */}
             {step === 1 && (
               <div className="space-y-6">

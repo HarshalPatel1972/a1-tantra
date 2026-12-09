@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { sendBookingRequest } from "@/utils/emailjs";
 import { trackBooking } from "@/lib/gtag";
+import {
+  isValidHumanName,
+  isValidIndianPhone,
+  normalizeIndianPhone,
+} from "@/lib/validation";
+import { TANTRA_PATH_TITLES } from "@/data/tantra-paths";
 
 export default function BookingForm() {
   const [formData, setFormData] = useState({
@@ -10,16 +16,14 @@ export default function BookingForm() {
     phone: "",
     sessionType: "Kaya Tantra",
     city: "",
+    website: "",
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const sessionTypes = [
-    "Kaya Tantra",
-    "Energy Healing",
-    "Soul Tantra",
-    "Divine Tantra",
+    ...TANTRA_PATH_TITLES,
     "Unsure / General Guidance",
   ];
 
@@ -31,17 +35,7 @@ export default function BookingForm() {
     const { name, value } = e.target;
     
     if (name === "phone") {
-      let digitsOnly = value.replace(/\D/g, "");
-      
-      if (digitsOnly.length > 10) {
-        if (digitsOnly.startsWith("91")) {
-          digitsOnly = digitsOnly.substring(2);
-        } else if (digitsOnly.startsWith("0")) {
-          digitsOnly = digitsOnly.substring(1);
-        }
-      }
-      
-      setFormData((prev) => ({ ...prev, phone: digitsOnly.slice(0, 10) }));
+      setFormData((prev) => ({ ...prev, phone: normalizeIndianPhone(value) }));
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
     }
@@ -53,15 +47,12 @@ export default function BookingForm() {
     e.preventDefault();
     setError(null);
 
-    // Name Validation
-    const nameRegex = /^[a-zA-Z\s\-']{2,50}$/;
-    if (!nameRegex.test(formData.name)) {
+    if (!isValidHumanName(formData.name)) {
       setError("Please enter a valid human name (letters only).");
       return;
     }
 
-    // Phone Validation
-    if (formData.phone.length !== 10 || !/^[6-9]\d{9}$/.test(formData.phone)) {
+    if (!isValidIndianPhone(formData.phone)) {
       setError("Please enter a valid 10-digit Indian WhatsApp number.");
       return;
     }
@@ -69,14 +60,15 @@ export default function BookingForm() {
     setLoading(true);
 
     try {
-      const success = await sendBookingRequest(
+      const result = await sendBookingRequest(
         formData.name,
         formData.phone,
         formData.sessionType,
-        formData.city
+        formData.city,
+        formData.website
       );
 
-      if (success) {
+      if (result.ok) {
         trackBooking();
         setSubmitted(true);
         setFormData({
@@ -84,10 +76,11 @@ export default function BookingForm() {
           phone: "",
           sessionType: "Kaya Tantra",
           city: "",
+          website: "",
         });
         setTimeout(() => setSubmitted(false), 8000);
       } else {
-         setError("Something went wrong. Please try again.");
+         setError(result.error || "Something went wrong. Please try again.");
       }
     } catch {
        setError("Network error. Please try again.");
@@ -118,6 +111,16 @@ export default function BookingForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
+        <input
+          type="text"
+          name="website"
+          value={formData.website}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div className="space-y-4">
           <div>
             <label

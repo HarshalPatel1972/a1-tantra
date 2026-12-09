@@ -10,7 +10,7 @@ export default function OurTantraServices() {
       description:
         "Explore comprehensive online tantra sessions strictly rooted in Kaya Tantra, Energy Healing, Soul Tantra, and Divine Tantra paths to awaken your inner potential.",
       link: "/sessions",
-      image: "/images/Kriya-Tantra.png",
+      image: "/images/Kriya-Tantra.webp",
       icon: "🧘",
     },
     {
@@ -18,7 +18,7 @@ export default function OurTantraServices() {
       description:
         "Experience transformative spiritual healing exclusively through the four authentic Tantra frameworks to restore your energetic vitality.",
       link: "/therapies",
-      image: "/images/Yoga-Tantra.png",
+      image: "/images/Yoga-Tantra.webp",
       icon: "✨",
     },
     {

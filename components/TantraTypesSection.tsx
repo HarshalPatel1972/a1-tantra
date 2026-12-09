@@ -26,7 +26,7 @@ export default function TantraTypesSection() {
       duration: "90 min",
       price: "₹35,000",
       originalPrice: "₹45,000",
-      image: "/images/Carya-Tantra.png",
+      image: "/images/Carya-Tantra.webp",
       fullDetails: {
         overview:
           "Kaya Tantra bridges external ritual and internal meditation, combining disciplined structure with deeper mental cultivation. It's for practitioners ready to integrate inner and outer practices.",
@@ -60,7 +60,7 @@ export default function TantraTypesSection() {
       duration: "120 min",
       price: "₹50,000",
       originalPrice: "₹70,000",
-      image: "/images/Kriya-Tantra.png",
+      image: "/images/Kriya-Tantra.webp",
       fullDetails: {
         overview:
           "Energy Healing is a foundational path of tantric practice, emphasizing the sanctification of the body and actions through ritual and ceremony. It's ideal for seekers needing structured energy cleansing and healing.",
@@ -94,7 +94,7 @@ export default function TantraTypesSection() {
       duration: "180 min",
       price: "₹80,000",
       originalPrice: "₹1,20,000",
-      image: "/images/Yoga-Tantra.png",
+      image: "/images/Yoga-Tantra.webp",
       fullDetails: {
         overview:
           "Soul Tantra focuses on the profound union of ordinary mind with enlightened qualities through internal visualization and subtle-energy work. It marks the transition from action-based to realization-based practice.",
@@ -128,7 +128,7 @@ export default function TantraTypesSection() {
       duration: "240 min",
       price: "₹1,00,000",
       originalPrice: "₹1,50,000",
-      image: "/images/Anuttarayoga-Tantra.png",
+      image: "/images/Anuttarayoga-Tantra.webp",
       fullDetails: {
         overview:
           "Divine Tantra is the pinnacle of tantric practice, offering direct methods for achieving enlightenment through understanding the subtle dimensions of body, mind, and energy. It requires the greatest commitment and preparation.",

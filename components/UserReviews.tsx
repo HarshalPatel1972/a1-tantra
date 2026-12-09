@@ -1,7 +1,3 @@
-"use client";
-
-import Image from "next/image";
-
 const reviews = [
   {
     name: "Priya Sharma",
@@ -53,8 +49,17 @@ const reviews = [
   },
 ];
 
+function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("");
+}
+
 const StarRating = ({ rating }: { rating: number }) => (
-  <div className="flex gap-1">
+  <div className="flex gap-1" aria-label={`${rating} out of 5 stars`}>
     {[1, 2, 3, 4, 5].map((star) => (
       <svg
         key={star}
@@ -75,13 +80,11 @@ const marqueeReviews = [...reviews, ...reviews];
 export default function UserReviews() {
   return (
     <section id="reviews" className="relative py-20 md:py-28 bg-[#1C1614] text-white overflow-hidden border-t border-deep-brown/10">
-      {/* Ambient warm glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] rounded-full bg-[#D4AF37]/[0.03] blur-3xl" />
       </div>
 
       <div className="relative">
-        {/* Header row */}
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 mb-12 text-center md:text-left">
           <p className="text-xs font-nav font-black text-[#D4AF37] uppercase tracking-[0.35em] mb-3">
             Real Transformations
@@ -91,19 +94,19 @@ export default function UserReviews() {
           </h2>
         </div>
 
-        {/* Marquee Track */}
-        <div className="flex overflow-hidden">
-          <div className="flex gap-6 animate-marquee py-4">
+        {/* Marquee Track — pauses on hover for easier reading */}
+        <div className="flex overflow-hidden group/marquee">
+          <div className="flex gap-6 animate-marquee py-4 group-hover/marquee:[animation-play-state:paused]">
             {marqueeReviews.map((review, idx) => (
               <div
                 key={idx}
                 className="flex-shrink-0 w-[85vw] sm:w-[380px] lg:w-[400px]"
               >
-                <div className="h-full bg-[#2A221E] border border-[#D4AF37]/25 rounded-2xl p-7 flex flex-col justify-between shadow-xl hover:border-[#D4AF37]/50 transition-all duration-300">
+                <div className="h-full bg-[#2A221E] border border-[#D4AF37]/25 rounded-2xl p-7 flex flex-col justify-between shadow-xl hover:border-[#D4AF37]/50 transition-colors duration-300">
                   <div>
                     <div className="flex items-center justify-between mb-5">
                       <StarRating rating={review.rating} />
-                      <span className="text-2xl opacity-40">“</span>
+                      <span className="text-2xl opacity-40" aria-hidden="true">“</span>
                     </div>
 
                     <p className="font-body text-sm sm:text-base text-[#E8DDD4] leading-relaxed mb-6 italic">
@@ -112,17 +115,13 @@ export default function UserReviews() {
                   </div>
 
                   <div className="flex items-center gap-3.5 pt-5 border-t border-white/10">
-                    <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-[#D4AF37]/40 flex items-center justify-center flex-shrink-0 shadow-md bg-[#1C1614] relative">
-                      <Image
-                        src={`https://api.dicebear.com/7.x/adventurer/svg?seed=${review.name}`}
-                        alt={review.name}
-                        fill
-                        className="p-1 object-cover"
-                        unoptimized
-                      />
+                    <div
+                      className="w-11 h-11 rounded-full border-2 border-[#D4AF37]/40 flex items-center justify-center flex-shrink-0 shadow-md bg-gradient-to-br from-[#D4AF37]/25 to-[#E44426]/20 font-nav font-black text-xs text-[#F5D060] tracking-wider"
+                      aria-hidden="true"
+                    >
+                      {getInitials(review.name)}
                     </div>
                     <div className="min-w-0">
-                      {/* High Contrast Name & Location in Light and Dark Mode */}
                       <h4 className="font-nav font-black text-sm tracking-wide text-white">
                         {review.name}
                       </h4>
@@ -137,12 +136,9 @@ export default function UserReviews() {
           </div>
         </div>
 
-        {/* Premium UI/UX Trust Metrics Bar (Replaced P A R S A initials with high-end badges) */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-            
-            {/* Metric 1 */}
-            <div className="bg-[#2A221E] border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg hover:border-[#D4AF37]/60 transition-all">
+            <div className="bg-[#2A221E] border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg hover:border-[#D4AF37]/60 transition-colors">
               <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-lg text-[#D4AF37] font-black">
                 👥
               </div>
@@ -152,8 +148,7 @@ export default function UserReviews() {
               </div>
             </div>
 
-            {/* Metric 2 */}
-            <div className="bg-[#2A221E] border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg hover:border-[#D4AF37]/60 transition-all">
+            <div className="bg-[#2A221E] border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg hover:border-[#D4AF37]/60 transition-colors">
               <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-lg text-[#FFD700] font-black">
                 ⭐
               </div>
@@ -163,17 +158,15 @@ export default function UserReviews() {
               </div>
             </div>
 
-            {/* Metric 3 */}
-            <div className="bg-[#2A221E] border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg hover:border-[#D4AF37]/60 transition-all">
+            <div className="bg-[#2A221E] border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg hover:border-[#D4AF37]/60 transition-colors">
               <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-lg text-[#10B981] font-black">
                 🛡️
               </div>
               <div className="text-left">
                 <p className="font-nav font-black text-base text-white tracking-wide">Verified Experiences</p>
-                <p className="text-[10px] font-nav font-bold uppercase tracking-wider text-[#10B981]">100% Confidential & Safe</p>
+                <p className="text-[10px] font-nav font-bold uppercase tracking-wider text-[#10B981]">100% Confidential &amp; Safe</p>
               </div>
             </div>
-
           </div>
         </div>
       </div>

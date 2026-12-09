@@ -1,5 +1,3 @@
-"use client";
-
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { tantraPaths } from "@/data/content";

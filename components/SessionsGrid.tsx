@@ -8,25 +8,25 @@ export default function SessionsGrid() {
     {
       id: "carya",
       title: "Kaya Tantra Session",
-      image: "/images/Carya-Tantra.png",
+      image: "/images/Carya-Tantra.webp",
       description: "Methodical balance of outer action and inner visualization.",
     },
     {
       id: "kriya",
       title: "Energy Healing Session",
-      image: "/images/Kriya-Tantra.png",
+      image: "/images/Kriya-Tantra.webp",
       description: "Action-based external practices, mudras, and purifying rituals.",
     },
     {
       id: "yoga",
       title: "Soul Tantra Session",
-      image: "/images/Yoga-Tantra.png",
+      image: "/images/Yoga-Tantra.webp",
       description: "Internal practice emphasizing union and continuous presence.",
     },
     {
       id: "anuttarayoga",
       title: "Divine Tantra Session",
-      image: "/images/Anuttarayoga-Tantra.png",
+      image: "/images/Anuttarayoga-Tantra.webp",
       description: "The highest yoga path of profound inner transformation.",
     },
   ];
@@ -44,7 +44,7 @@ export default function SessionsGrid() {
           {sessions.map((session) => (
             <Link
               key={session.id}
-              href={`/sessions/${session.id}`}
+              href={`/sessions#${session.id}`}
               className="group block"
             >
               <div className="relative h-80 rounded-lg overflow-hidden mb-4 shadow-lg hover:shadow-xl transition-all duration-300">

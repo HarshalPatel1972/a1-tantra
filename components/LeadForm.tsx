@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { sendLeadRequest } from "@/utils/emailjs";
 import { trackDiscoveryCallSubmit } from "@/lib/gtag";
+import {
+  isValidHumanName,
+  isValidIndianPhone,
+  normalizeIndianPhone,
+} from "@/lib/validation";
+import { TANTRA_PATH_TITLES } from "@/data/tantra-paths";
 
 interface LeadFormProps {
   defaultGoal?: string;
@@ -18,16 +24,14 @@ export default function LeadForm({
     phone: "",
     goal: defaultGoal || "Kaya Tantra",
     city: "",
+    website: "",
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const goals = [
-    "Kaya Tantra",
-    "Energy Healing",
-    "Soul Tantra",
-    "Divine Tantra",
+    ...TANTRA_PATH_TITLES,
     "Unsure / General Guidance",
   ];
 
@@ -37,15 +41,7 @@ export default function LeadForm({
     const { name, value } = e.target;
 
     if (name === "phone") {
-      let digitsOnly = value.replace(/\D/g, "");
-      if (digitsOnly.length > 10) {
-        if (digitsOnly.startsWith("91")) {
-          digitsOnly = digitsOnly.substring(2);
-        } else if (digitsOnly.startsWith("0")) {
-          digitsOnly = digitsOnly.substring(1);
-        }
-      }
-      setFormData((prev) => ({ ...prev, phone: digitsOnly.slice(0, 10) }));
+      setFormData((prev) => ({ ...prev, phone: normalizeIndianPhone(value) }));
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
     }
@@ -57,15 +53,12 @@ export default function LeadForm({
     e.preventDefault();
     setError(null);
 
-    // Name Validation
-    const nameRegex = /^[a-zA-Z\s\-']{2,50}$/;
-    if (!nameRegex.test(formData.name)) {
+    if (!isValidHumanName(formData.name)) {
       setError("Please enter a valid human name.");
       return;
     }
 
-    // Phone Validation
-    if (formData.phone.length !== 10 || !/^[6-9]\d{9}$/.test(formData.phone)) {
+    if (!isValidIndianPhone(formData.phone)) {
       setError("Please enter a valid 10-digit Indian WhatsApp number.");
       return;
     }
@@ -73,14 +66,15 @@ export default function LeadForm({
     setLoading(true);
 
     try {
-      const success = await sendLeadRequest(
+      const result = await sendLeadRequest(
         formData.name,
         formData.phone,
         formData.goal,
-        formData.city
+        formData.city,
+        formData.website
       );
 
-      if (success) {
+      if (result.ok) {
         trackDiscoveryCallSubmit();
         setSubmitted(true);
         setFormData({
@@ -88,10 +82,11 @@ export default function LeadForm({
           phone: "",
           goal: defaultGoal || "Kaya Tantra",
           city: "",
+          website: "",
         });
         setTimeout(() => setSubmitted(false), 10000);
       } else {
-        setError("Something went wrong. Please try again or message us directly.");
+        setError(result.error || "Something went wrong. Please try again or message us directly.");
       }
     } catch {
       setError("Network error. Please check your connection and try again.");
@@ -128,6 +123,16 @@ export default function LeadForm({
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
+        <input
+          type="text"
+          name="website"
+          value={formData.website}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div>
           <label htmlFor="lead-name" className="block text-[10px] font-black uppercase tracking-widest text-white/70 mb-1.5">
             Full Name

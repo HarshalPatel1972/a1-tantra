@@ -1,5 +1,3 @@
-"use client";
-
 export default function SessionDelivery() {
   return (
     <section className="py-16 bg-deep-brown text-cream relative overflow-hidden border-t border-b border-soft-gold/20">

@@ -2,40 +2,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Bigilla Display - Custom serif typeface */
-@font-face {
-  font-family: "Bigilla Display";
-  src:
-    url("/fonts/BigillaDisplay-Regular.woff2") format("woff2"),
-    url("/fonts/BigillaDisplay-Regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Bigilla Display";
-  src:
-    url("/fonts/BigillaDisplay-Bold.woff2") format("woff2"),
-    url("/fonts/BigillaDisplay-Bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Vegawanty - Modern display typeface */
+/* Vegawanty - Brand logo typeface */
 @font-face {
   font-family: "Vegawanty";
   src: url("/fonts/Vegawanty.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Vegawanty";
-  src: url("/fonts/Vegawanty.ttf") format("truetype");
-  font-weight: 700;
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
@@ -46,7 +17,6 @@
   --foreground: #3f2f27;
   --accent: #e44426;
   --soft-gold: #d4af37;
-  --font-bigilla: "Bigilla Display", Georgia, serif;
   --font-vegawanty: "Vegawanty", system-ui, sans-serif;
 
   /* Theme-aware color tokens */
@@ -86,6 +56,7 @@
 
 html {
   scroll-behavior: smooth;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 body {
@@ -95,29 +66,25 @@ body {
 
 a,
 button {
-  transition: all 0.3s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 
-/* Carousel transition duration utility */
 .duration-600 {
   transition-duration: 600ms;
 }
 
 .serif-heading {
-  font-family: var(--font-playfair), serif;
+  font-family: var(--font-playfair), Georgia, serif;
 }
-
 
 /* ------------------------------------------------ */
 /* Eye Comfort Mode overrides for standard colors   */
 /* ------------------------------------------------ */
 
-/* Override bg-white in dark mode */
 .dark .bg-white {
   background-color: var(--color-surface-card);
 }
 
-/* Override bg-stone variants in dark mode */
 .dark .bg-stone-100\/80,
 .dark .bg-stone-100 {
   background-color: var(--color-surface-nav) !important;
@@ -127,46 +94,67 @@ button {
   background-color: var(--color-surface-hover) !important;
 }
 
-/* Override bg-blue-50 badge in dark mode */
 .dark .bg-blue-50 {
   background-color: rgba(123, 156, 245, 0.15) !important;
 }
 
-/* Override hover:bg-stone-200 in dark mode */
 .dark .hover\:bg-stone-200:hover {
   background-color: var(--color-surface-hover) !important;
 }
 
-/* Override hover:bg-stone-100 in dark mode */
 .dark .hover\:bg-stone-100:hover {
   background-color: var(--color-surface-hover) !important;
 }
 
-/* Smooth theme transition */
-html {
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-
 body, .bg-cream, .bg-white, nav {
-  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.3s ease;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.25s ease;
 }
-
-/* ------------------------------------------------ */
-/* OPTIONAL: hover color controlled in Footer       */
-/* ------------------------------------------------ */
 
 @keyframes marquee {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   animation: marquee 40s linear infinite;
+  will-change: transform;
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-/* test comment */
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-fade-in,
+  .animate-bounce,
+  .animate-ping,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
