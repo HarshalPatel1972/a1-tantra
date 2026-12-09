@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 
 export default function ChooseYourPath() {
@@ -28,8 +29,8 @@ export default function ChooseYourPath() {
       duration: "90 Mins",
       type: "In-Person Therapy",
       originalPrice: "₹45,000",
-      price: "₹30,000",
-      discount: "33% OFF",
+      price: "₹35,000",
+      discount: "22% OFF",
       travel: "Coordinated Across India",
       link: "/carya-tantra",
       icon: "🧘",
@@ -39,7 +40,7 @@ export default function ChooseYourPath() {
       timeline: [
         { min: "2 MIN", title: "Talk Session & Orientation", desc: "The session starts with a concise orientation in which the therapist outlines the approach, techniques, and structure of the session. This initial discussion is designed to create clarity, build trust, and ensure the client feels relaxed and well-informed about what to expect." },
         { min: "30 MIN", title: "Welcome Hug (Standing Marma Touch)", desc: "In this phase, the healing process begins with dry, rhythmic touch techniques performed while the client remains in a standing position. The therapist gently works on specific marma points (vital energy centers) to stimulate energy flow and prepare the body for deeper healing. These precise, non-oiled touches help activate the nervous system and promote grounding." },
-        { min: "60 MIN", title: "Therapeutic Oil Therapy", desc: "The session begins with a 60-minute therapeutic oil-based bodywork, where the practitioner applies warm, flowing strokes across the entire body to release tension and awaken natural energy pathways. This phase also includes careful, respectful attention to the hips and intimate energy center, performed with sensitivity, precision, and professional boundaries." }
+        { min: "60 MIN", title: "Therapeutic Oil Therapy", image: "/images/Tantric-Oil-Therapy.jpg", desc: "The session begins with a 60-minute therapeutic oil-based bodywork, where the practitioner applies warm, flowing strokes across the entire body to release tension and awaken natural energy pathways. This phase also includes careful, respectful attention to the hips and intimate energy center, performed with sensitivity, precision, and professional boundaries." }
       ],
       quote: `"The technique is designed to enhance circulation, promote profound relaxation, and cultivate heightened body awareness within a holistic healing framework."`
     },
@@ -62,7 +63,7 @@ export default function ChooseYourPath() {
         { min: "2 MIN", title: "Talk Session", desc: "The session starts with a concise orientation in which the therapist outlines the approach, techniques, and structure of the session. This initial discussion is designed to create clarity, build trust, and ensure the client feels relaxed and well-informed." },
         { min: "30 MIN", title: "Welcome Hug (Standing Marma Activation)", desc: "Healing begins with dry, rhythmic touch techniques in a standing position. The therapist gently works on specific marma points to stimulate energy flow and prepare the body for deeper healing, promoting grounding and a receptive state." },
         { min: "30 MIN", title: "Breathing & Energy Alignment", desc: "A bridge between physical sensations and subtle energy. Guided breathing techniques oxygenate the body, release stored tension, and calm the nervous system, priming the client for full energetic alignment." },
-        { min: "60 MIN", title: "Therapeutic Oil Therapy", desc: "A deep immersion featuring warm, flowing strokes across the entire body. This includes sensitive, professional attention to the hips and energy centers to enhance circulation, relaxation, and heightened body awareness." }
+        { min: "60 MIN", title: "Therapeutic Oil Therapy", image: "/images/Tantric-Oil-Therapy.jpg", desc: "A deep immersion featuring warm, flowing strokes across the entire body. This includes sensitive, professional attention to the hips and energy centers to enhance circulation, relaxation, and heightened body awareness." }
       ]
     },
     {
@@ -83,7 +84,7 @@ export default function ChooseYourPath() {
       timeline: [
         { min: "2 MIN", title: "Introduction", desc: "The session begins with a brief introduction where the therapist explains the techniques and methods used. This helps the client feel comfortable and aware of the session's flow." },
         { min: "30 MIN", title: "Healing Shower Ritual", desc: "In this tantra tradition, healing shower is a powerful cleansing and energy balancing ritual, which deliberately utilizes the natural forces of water, salt, rose petals, and herbal scrubs to renew the body and convert into positive energy. Water in tantra is not used as a medium of physical purification but is done throughout in the mind, the body, and the soul. In this treatment, warm/cold water is splashed on the entire body enriched with healing sea salt to get rid of negativity, fresh flower petals to attract positive energy, and natural scrubs made of natural ingredients in order to cleanse the skin and feel light and fresh." },
-        { min: "90 MIN", title: "Tantric Oil Therapy", desc: "This 90 minute tantric oil therapy session is designed for deep relaxation and energetic renewal. It begins with the application of our custom blended tantric oil, which nourishes the skin and stimulates circulation. The therapist then uses a series of full body strokes and relaxation techniques to calm your nervous system and release physical stress. Central to the session is the integration of mindful tantric touch. This process promotes emotional release, cleansing, and a deep sense of alignment between your body, mind, and spirit, leaving you feeling profoundly relaxed, rejuvenated, and connected to your inner essence." },
+        { min: "90 MIN", title: "Tantric Oil Therapy", image: "/images/Tantric-Oil-Therapy.jpg", desc: "This 90 minute tantric oil therapy session is designed for deep relaxation and energetic renewal. It begins with the application of our custom blended tantric oil, which nourishes the skin and stimulates circulation. The therapist then uses a series of full body strokes and relaxation techniques to calm your nervous system and release physical stress. Central to the session is the integration of mindful tantric touch. This process promotes emotional release, cleansing, and a deep sense of alignment between your body, mind, and spirit, leaving you feeling profoundly relaxed, rejuvenated, and connected to your inner essence." },
         { min: "60 MIN", title: "Cuddle Session", desc: "The final phase of the session involves professional cuddling. This includes a variety of comforting actions such as hugging positions, hand holding, eye gazing, and different cuddle positions. The session is personalized to the client's comfort level, ensuring a warm and nurturing experience." }
       ]
     },
@@ -107,7 +108,7 @@ export default function ChooseYourPath() {
         { min: "20 MIN", title: "Welcome Hug", desc: "In this process the body is gently introduced to the healing process of tantra therapy through light, dry touch, which helps activate important energy points. It works like an energetic welcome. The session is done in a standing position, allowing the therapist to better understand body posture, pressure points, and energy flow, while slowly helping the nervous system relax and become calm." },
         { min: "30 MIN", title: "Healing Shower", desc: "In the tantra tradition, healing shower is a powerful cleansing ritual that utilizes the natural forces of water, salt, rose petals, and herbal-based scrubs to renew the body and convert into positive energy. In this treatment, a stream of warm water is splashed with sea salt to get rid of negativity, fresh flower petals to attract positive energy, and natural herbal scrubs." },
         { min: "30 MIN", title: "Breathing Process", desc: "In the tantric tradition, breathing is considered the bridge between body, mind, and spirit. Through conscious, rhythmic breathing, energy is directed along the body's subtle channels, helping to release tension and awaken inner vitality. These breathing techniques not only deepen relaxation but also support emotional balance and spiritual integration." },
-        { min: "60 MIN", title: "Tantric Oil Therapy", desc: "It begins with the application of our custom-blended tantric oil, which nourishes the skin. The therapist uses a series of full-body strokes and relaxation techniques to calm your nervous system and release physical stress. Central to the session is the integration of mindful tantric touch, including gentle palpation, which helps natural energy flow. This process promotes emotional release, cleansing, and a deep sense of alignment between body and mind, leaving you feeling profoundly relaxed and connected to your inner essence." },
+        { min: "60 MIN", title: "Tantric Oil Therapy", image: "/images/Tantric-Oil-Therapy.jpg", desc: "It begins with the application of our custom-blended tantric oil, which nourishes the skin. The therapist uses a series of full-body strokes and relaxation techniques to calm your nervous system and release physical stress. Central to the session is the integration of mindful tantric touch, including gentle palpation, which helps natural energy flow. This process promotes emotional release, cleansing, and a deep sense of alignment between body and mind, leaving you feeling profoundly relaxed and connected to your inner essence." },
         { min: "10 MIN", title: "Snacks Time", desc: "During this time, you will be served light snacks such as cashews, chips, and chocolates. This thoughtful pause enhances the overall experience, keeping you refreshed and balanced for the continuation of your calm." },
         { min: "30 MIN", title: "Feathery Touches", desc: "Feathery touches refer to extremely light, delicate sensory stimulations that mimic the whisper-soft sensation of a feather brushing against the skin. This specific type of tactile contact triggers the parasympathetic nervous system, moving the body out of fight-or-flight and into a deeply relaxed, restorative state." },
         { min: "60 MIN", title: "Cuddle Session", desc: "The final phase of the session involves professional cuddling. This includes a variety of comforting actions such as hugging, hand holding, eye gazing, and different cuddle positions. The session is personalized to the client's comfort level, ensuring a warm and good experience." }
@@ -273,9 +274,26 @@ export default function ChooseYourPath() {
                       {step.title}
                     </h4>
                   </div>
-                  <p className="font-body text-xs sm:text-sm text-deep-brown/80 dark:text-white/80 leading-relaxed font-normal">
-                    {step.desc}
-                  </p>
+                  {step.image ? (
+                    <div className="flex flex-col sm:flex-row gap-4 items-start">
+                      <div className="relative w-full sm:w-32 aspect-[4/5] sm:aspect-[3/4] rounded-xl overflow-hidden shrink-0 border border-deep-brown/10 dark:border-white/10 shadow-sm">
+                        <Image
+                          src={step.image}
+                          alt={step.title}
+                          fill
+                          className="object-cover object-center"
+                          sizes="(max-width: 640px) 100vw, 128px"
+                        />
+                      </div>
+                      <p className="font-body text-xs sm:text-sm text-deep-brown/80 dark:text-white/80 leading-relaxed font-normal flex-1">
+                        {step.desc}
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="font-body text-xs sm:text-sm text-deep-brown/80 dark:text-white/80 leading-relaxed font-normal">
+                      {step.desc}
+                    </p>
+                  )}
                 </div>
               ))}
 

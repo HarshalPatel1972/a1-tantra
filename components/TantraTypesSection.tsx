@@ -24,7 +24,7 @@ export default function TantraTypesSection() {
       description:
         "Balances outer ritual with inner meditative stability. Practitioners still perform ceremonies and symbolic actions, but the focus shifts more strongly toward devotion, visualization, and maintaining mindful awareness during activity.",
       duration: "90 min",
-      price: "₹30,000",
+      price: "₹35,000",
       originalPrice: "₹45,000",
       image: "/images/Carya-Tantra.png",
       fullDetails: {

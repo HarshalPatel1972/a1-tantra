@@ -38,6 +38,14 @@ export default function SessionsPage() {
       details:
         "Experience the transformative power of sacred sounds, mantras, and vibrational healing.",
     },
+    {
+      id: "tantric-oil-therapy",
+      title: "Tantric Oil Therapy Session",
+      image: "/images/Tantric-Oil-Therapy.jpg",
+      description: "Custom-blended oil bodywork & mindful touch.",
+      details:
+        "Deeply restorative full-body strokes with our custom-blended tantric oil to calm your nervous system, release stored stress, and restore mind-body alignment.",
+    },
   ];
 
   return (

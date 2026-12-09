@@ -117,7 +117,7 @@ export default function CaryaTantraPage() {
                   <span style={{ opacity: 0.6 }}>Price:</span>
                   <span className="flex items-center gap-2">
                     <span className="line-through text-xs font-bold" style={{ color: "rgba(255,248,220,0.35)" }}>₹45,000</span>
-                    <span className="text-base font-black" style={{ color: "#F5D060" }}>₹30,000</span>
+                    <span className="text-base font-black" style={{ color: "#F5D060" }}>₹35,000</span>
                     <span
                       className="text-[10px] px-1.5 py-0.5 rounded font-black border"
                       style={{
@@ -126,7 +126,7 @@ export default function CaryaTantraPage() {
                         color: "#F5D060",
                       }}
                     >
-                      33% OFF
+                      22% OFF
                     </span>
                   </span>
                 </div>
@@ -241,7 +241,7 @@ export default function CaryaTantraPage() {
         <div className="max-w-4xl mx-auto px-4 relative z-10">
           <h2 className="font-title text-3xl sm:text-4xl font-bold mb-4 text-white">Connect Your Inner & Outer Practice</h2>
           <p className="font-body text-base mb-8 max-w-xl mx-auto" style={{ color: "rgba(255,255,255,0.85)" }}>
-            Get in touch today to secure the special offer price of ₹30,000 (limited time offer) and coordinate in-person availability for Kaya Tantra.
+            Get in touch today to secure the special offer price of ₹35,000 (limited time offer) and coordinate in-person availability for Kaya Tantra.
           </p>
           <div className="flex justify-center gap-4 flex-wrap">
             <a
